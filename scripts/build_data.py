@@ -7,7 +7,7 @@ Lukee:
   data/calibration.json
       käräjien alkusivut ja sivutunnukset digitoiduissa niteissä
   data/korjaukset.json
-      lähteen virheellisten viitteiden, lehtinumerovirheiden ja väärien päiväysten korjaukset
+      lähteen virheellisten viitteiden ja asiasanojen, lehtinumerovirheiden ja väärien päiväysten korjaukset
 
 Kirjoittaa:
   index.html
@@ -178,11 +178,12 @@ def viite_key(v):
 
 
 def read_corrections():
-    """data/korjaukset.json: viitteet {virheellinen viite: {viite, peruste}}, lehdet {viite: oikea lehti},
+    """data/korjaukset.json: viitteet {virheellinen viite: {viite, peruste}}, asiasanat {virheellinen asiasana:
+    {asiasanat, talonpojat, saatylaiset, paikat, peruste}}, lehdet {viite: oikea lehti},
     paivaykset {nide/alkulehti: {aika, peruste}}."""
     path = DATA / "korjaukset.json"
     if not path.exists():
-        return {}, {}, {}
+        return {}, {}, {}, {}
     k = json.loads(path.read_text(encoding="utf-8"))
     viitteet = {viite_key(v): (x["viite"] if isinstance(x, dict) else x) for v, x in k.get("viitteet", {}).items()}
     lehdet = {}
@@ -190,14 +191,16 @@ def read_corrections():
         nv = norm_viite(viite)
         if nv:
             lehdet[nv] = lehti["lehti"] if isinstance(lehti, dict) else lehti
-    return viitteet, lehdet, k.get("paivaykset", {})
+    asiasanat = {clean(a): x for a, x in k.get("asiasanat", {}).items()}
+    return viitteet, asiasanat, lehdet, k.get("paivaykset", {})
 
 
 # ---------------------------------------------------------------- jutut
-def collect_cases(H, S, T, P, viitteet, lehdet):
+def collect_cases(H, S, T, P, viitteet, asiasanat, lehdet):
     cases = {}
     bad = collections.Counter()
     used = collections.Counter()               # montako riviä kukin viitekorjaus koski
+    kw_used = collections.Counter()            # montako riviä kukin asiasanakorjaus koski
 
     def case_of(viite, aika, place):
         key = viite_key(viite)
@@ -223,6 +226,14 @@ def collect_cases(H, S, T, P, viitteet, lehdet):
             bad["hakusanat"] += 1
             continue
         k = clean(r["hakusana"])
+        fix = asiasanat.get(k)
+        if fix:                                # asiasanakentässä on muiden kenttien tekstiä (data/korjaukset.json)
+            kw_used[k] += 1
+            c["kw"] += [x for x in fix.get("asiasanat", []) if x not in c["kw"]]
+            c["pe"] += [tuple(x) for x in fix.get("talonpojat", [])]
+            c["nb"] += fix.get("saatylaiset", [])
+            c["pl"] += [tuple(x) for x in fix.get("paikat", [])]
+            continue
         if k and k not in c["kw"]:
             c["kw"].append(k)
     for r in S:
@@ -256,8 +267,23 @@ def collect_cases(H, S, T, P, viitteet, lehdet):
         c["a"] = most_common_longest(c["aikas"])   # jutun päiväys: yleisin eri tiedostoista
         c["par"] = {x[0] for pl in c["places"] for x in tok_parishes(pl) if len(x) == 1}
         c["far"] = False
+        c["dup"] = len(c["pe"]) - len(set(c["pe"]))
         c["pe"] = list(dict.fromkeys(c["pe"]))     # lähteessä toistuva rivi (sama henkilö ja kotipaikka) vain kerran
-    return cases, bad, used
+
+    # Sama asiasana eri kirjainkoolla (esim. KASKI ja KASKi) yhdistetään yleisimpään muotoon.
+    # Muuten kirjoitusasuun ei kosketa: kysymysmerkkiin päättyvä asiasana on oma asiasanansa.
+    forms = collections.Counter(k for c in cases.values() for k in c["kw"])
+    groups = collections.defaultdict(list)
+    for k in forms:
+        groups[k.upper()].append(k)
+    canon = {}
+    for g in groups.values():
+        if len(g) > 1:
+            best = max(g, key=lambda k: (forms[k], k == k.upper()))
+            canon.update({k: best for k in g if k != best})
+    for c in cases.values():
+        c["kw"] = list(dict.fromkeys(canon.get(k, k) for k in c["kw"]))
+    return cases, bad, used, kw_used, len(canon)
 
 
 # ---------------------------------------------------------------- käräjien muodostus
@@ -557,11 +583,12 @@ def write_html(meta, C):
 
 def main():
     H, S, T, P = read_sources()
-    viitteet, lehdet, paivaykset = read_corrections()
-    cases, bad, used = collect_cases(H, S, T, P, viitteet, lehdet)
+    viitteet, asiasanat, lehdet, paivaykset = read_corrections()
+    cases, bad, used, kw_used, kw_merged = collect_cases(H, S, T, P, viitteet, asiasanat, lehdet)
     segs, notes = build_sessions(cases, paivaykset)
     calib = json.loads((DATA / "calibration.json").read_text(encoding="utf-8"))
     meta, C, unmatched = build(cases, segs, calib)
+    dup_people = sum(c["dup"] for c in cases.values())
     size = write_html(meta, C)
     print("kirjoitettu %s ja %s (%.1f Mt)" % (HTML.name, COPY.name, size / 1048576))
     starts = sum(1 for s in meta["ses"] if s[4] > 0)
@@ -571,9 +598,14 @@ def main():
         how["A"], how["B"], how["1"], how["muu"], sum(1 for s in segs if s.far_start),
         sum(1 for c in cases.values() if c["far"]), sum(1 for s in segs if s.parts) // 2))
     print("hylätyt virheelliset rivit:", dict(bad))
-    print("korjaukset: viitteitä %d (%d riviä), lehtiä %d, päiväyksiä %d" % (
-        len(used), sum(used.values()), len(lehdet), sum(1 for s in segs if s.card_aika)))
-    print("toistuvia henkilörivejä yhdistetty: %d" % (len(S) - bad["ttsl"] - meta["npe"]))
+    print("korjaukset: viitteitä %d (%d riviä), asiasanoja %d (%d riviä), lehtiä %d, päiväyksiä %d" % (
+        len(used), sum(used.values()), len(kw_used), sum(kw_used.values()), len(lehdet),
+        sum(1 for s in segs if s.card_aika)))
+    for key in asiasanat:
+        if key not in kw_used:
+            print("  varoitus: asiasanakorjaus %s ei osu yhteenkään riviin" % key)
+    print("toistuvia henkilörivejä yhdistetty: %d" % dup_people)
+    print("asiasanoja %d (kirjainkoon takia kahtena olleita yhdistetty %d)" % (len(meta["kw"]), kw_merged))
     for key in viitteet:
         if key not in used:
             print("  varoitus: viitekorjaus %s ei osu yhteenkään riviin" % key)

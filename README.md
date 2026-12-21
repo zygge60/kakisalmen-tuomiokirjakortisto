@@ -9,7 +9,7 @@ Selaimessa toimiva hakukone Kansallisarkiston **Käkisalmen läänin tuomiokirja
 ## Ominaisuudet
 
 - **Nimihaku kirjoitusasun vaihtelu huomioiden.** Saman nimen kirjoitusasut yhdistetään (w/v, f/ff/v, ck/k, ch/h, z/s, kaksoiskirjaimet, ä/e, etunimien venyttävä h, päätteet -inen/-ain/-oin). Esimerkiksi *Hämäläinen* löytää myös asut Hämäläin, Hämeläin ja Hemelein, ja *Olof* löytää myös asun Oloff. Löytyneet asut näkyvät listana, ja vääriä voi karsia. Lisäksi valittavana ovat väljä haku (1–2 kirjaimen ero) ja tarkka haku sekä alkuosahaku tähdellä (`Hämäl*`).
-- **Asiasanahaku** kortiston 2 241 asiasanalla. Ehdotukset näkyvät kirjoitettaessa, ja haku voi kattaa myös kaikki asiasanat, joissa hakusana esiintyy (esim. *velka*).
+- **Asiasanahaku** kortiston 2 196 asiasanalla. Ehdotukset näkyvät kirjoitettaessa, ja haku voi kattaa myös kaikki asiasanat, joissa hakusana esiintyy (esim. *velka*). *Kaikki asiasanat* avaa luettelon juttumäärineen: yleisimmät ensin tai aakkosjärjestyksessä, kirjoittamalla rajattavissa. Kun haku on rajattu, esimerkiksi pitäjään, luettelossa ovat vain niiden juttujen asiasanat.
 - **Paikannimihaku** paikannimikortistosta ja talonpoikien kotipaikoista nimen alkuosalla. Kirjoitusasut yhdistetään kuten nimissä, ja vähintään kuuden kirjaimen haussa sallitaan yhden kirjaimen ero (*Tiurula* löytää myös asun *Tiurala*). Mukaan voi siksi tulla muitakin samankaltaisia nimiä; tarkka haku rajaa ne pois.
 - **Rajaukset:** pitäjä ja vuodet sekä jakaumat pitäjittäin ja vuosikymmenittäin. Jakaumapalkkia klikkaamalla haku rajautuu.
 - **Juttukortti:** käräjät, viite, asiasanat, henkilöt, paikat ja arvioitu kuvanumero digitoidussa niteessä. Nimeä tai paikkaa klikkaamalla se siirtyy hakukenttään, ja asiasanaa klikkaamalla se lisätään hakuehdoksi. Muut hakuehdot jäävät voimaan, eli haku rajautuu. *Samat käräjät* näyttää käräjien kaikki jutut sekä linkin käräjien toiseen osaan, jos sellainen on.
@@ -45,14 +45,14 @@ Kehote ei riipu mistään tietystä tekoälystä. Se toimii avustimessa, joka tu
 index.html                            ohjelma ja aineisto samassa tiedostossa (HTML, CSS, JavaScript ja data)
 kakisalmen-tuomiokirjakortisto.html   sama tiedosto ladattavalla nimellä
 data/calibration.json                 käräjien alkusivut ja sivutunnukset digitoiduissa niteissä
-data/korjaukset.json                  käsin tehdyt korjaukset: virheelliset viitteet, lehtinumerot ja päiväykset
+data/korjaukset.json                  käsin tehdyt korjaukset: virheelliset viitteet, asiasanat, lehtinumerot ja päiväykset
 source/*.csv                          Kansallisarkiston alkuperäiset kortistotiedostot
 scripts/build_data.py                 source + calibration + korjaukset -> aineisto index.html:n sisään
 scripts/check_calibration.py          sovituspisteiden tarkistus ja kuva-arvion tarkkuustesti
 docs/menetelma.md                     aineiston käsittely, kuvanumeroiden sovitus ja sen tarkkuus
 ```
 
-`index.html`:n alussa on ohjelma (noin 630 riviä) ja lopussa aineisto, jonka `scripts/build_data.py` kirjoittaa `script`-elementtiin `kdata`. Ohjelma lukee aineiston omasta tiedostostaan; erillisiä datatiedostoja se ei hae.
+`index.html`:n alussa on ohjelma (noin 700 riviä) ja lopussa aineisto, jonka `scripts/build_data.py` kirjoittaa `script`-elementtiin `kdata`. Ohjelma lukee aineiston omasta tiedostostaan; erillisiä datatiedostoja se ei hae.
 
 Kun muutat ohjelmaa tai lähdetietoja, aja (vain Pythonin vakiokirjasto, 3.8+):
 
@@ -76,7 +76,7 @@ Digitoidut tuomiokirjat ovat Kansallisarkiston [Astiassa](https://astia.narc.fi)
 - Sama nimi ei tarkoita samaa henkilöä. Henkilöiden yhdistäminen jää tutkijalle.
 - Kotipaikka puuttuu noin puolelta henkilömaininnoista, ja kentässä on joskus ammatti (renki, sotamies).
 - Kortiston paikkakuntakentät on lähdetiedostoissa katkaistu, ja `hakusanat.csv`:ssä myös aika (27 merkkiin). Pitäjät on päätelty yhdistämällä kaikkien tiedostojen tiedot, ja päiväyksestä näytetään pisin muoto.
-- Käräjät on muodostettu niteen lehtijärjestyksestä A-merkintöjen mukaan, koska kortiston päiväys ei aina erota peräkkäisiä käräjiä (ks. [menetelmäkuvaus](docs/menetelma.md#käräjien-muodostus)). Viiden käräjän päiväys on korjattu niteen otsikosta sekä kuuden kortin lehtinumero ja viiden jutun virheellinen viite käsin (`data/korjaukset.json`).
+- Käräjät on muodostettu niteen lehtijärjestyksestä A-merkintöjen mukaan, koska kortiston päiväys ei aina erota peräkkäisiä käräjiä (ks. [menetelmäkuvaus](docs/menetelma.md#käräjien-muodostus)). Viiden käräjän päiväys on korjattu niteen otsikosta sekä kuuden kortin lehtinumero ja viiden jutun virheellinen viite käsin. Lisäksi 23 jutun asiasanakentässä olleet muiden kenttien tiedot (yhteen liimautuneet asiasanat, henkilöt ja paikat) on siirretty oikeisiin kenttiin. Korjaukset perusteluineen ovat tiedostossa `data/korjaukset.json`.
 - Arvioitu kuvanumero osuu yleensä oikeaan tai viereiseen kuvaan, mutta voi heittää muutaman kuvan (ks. [menetelmäkuvaus](docs/menetelma.md#tarkkuus)). Digihakemiston kuvauksista johdetut 22 käräjien alkua on merkitty sovelluksessa merkillä ≈.
 - Alkuperäisistä tiedostoista jätettiin pois 508 virheellistä riviä.
 

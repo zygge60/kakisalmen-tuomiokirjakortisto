@@ -1,5 +1,5 @@
 {
- "kuvaus": "Käsin tehdyt korjaukset kortiston tietoihin. scripts/build_data.py lukee tämän tiedoston. viitteet: korjattu viite, kun lähteen viite on virheellinen (ylimääräistä tekstiä tai merkkejä); vertailussa välilyönneillä ja kirjainkoolla ei ole merkitystä, ja sovelluksessa näytetään korjattu viite. lehdet: jutun oikea lehti, kun kortin lehtinumerossa on kirjoitusvirhe (näytettävä viite pysyy alkuperäisenä; korjattua lehteä käytetään juttujen järjestämiseen ja kuvan arviointiin). paivaykset: käräjien päiväys niteen otsikon mukaan, kun kortiston päiväys on väärä; avain on nide/käräjien alkulehti.",
+ "kuvaus": "Käsin tehdyt korjaukset kortiston tietoihin. scripts/build_data.py lukee tämän tiedoston. viitteet: korjattu viite, kun lähteen viite on virheellinen (ylimääräistä tekstiä tai merkkejä); vertailussa välilyönneillä ja kirjainkoolla ei ole merkitystä, ja sovelluksessa näytetään korjattu viite. lehdet: jutun oikea lehti, kun kortin lehtinumerossa on kirjoitusvirhe (näytettävä viite pysyy alkuperäisenä; korjattua lehteä käytetään juttujen järjestämiseen ja kuvan arviointiin). asiasanat: asiasanakentän merkintä, jossa on muiden kenttien tekstiä; tilalle tulevat luetellut asiasanat, ja henkilöt ja paikat siirretään jutun omiin tietoihin (talonpojat: sukunimi, etunimi, kotipaikka; saatylaiset: nimi; paikat: nimi, tyyppi). paivaykset: käräjien päiväys niteen otsikon mukaan, kun kortiston päiväys on väärä; avain on nide/käräjien alkulehti.",
  "viitteet": {
   "gg1/1072v/3HE*Simon  I*Matt": {
    "viite": "gg1/1072v/3",
@@ -24,6 +24,201 @@
   "gg8/86/B*": {
    "viite": "gg8/86/B",
    "peruste": "B-merkinnän perässä on tähti; lehdellä 86 ovat käräjien A ja jutut 1 ja 2, eikä muuta B-merkintää ole (hakusanat.csv, 1 rivi)"
+  }
+ },
+ "asiasanat": {
+  "AUTIOTILAN ASUTTAMINENA*POLTTOPUUN HANKINTA": {
+   "asiasanat": [
+    "AUTIOTILAN ASUTTAMINEN",
+    "POLTTOPUUN HANKINTA"
+   ],
+   "peruste": "kaksi asiasanaa on liimautunut yhteen (välissä kenttätunnus A*); kumpikin on aineiston tavallinen asiasana"
+  },
+  "EHTOOLLINENA*KATTILA": {
+   "asiasanat": [
+    "EHTOOLLINEN",
+    "KATTILA"
+   ],
+   "peruste": "kaksi asiasanaa on liimautunut yhteen (välissä kenttätunnus A*); kumpikin on aineiston tavallinen asiasana"
+  },
+  "ETEINENA*MIEKKA": {
+   "asiasanat": [
+    "ETEINEN",
+    "MIEKKA"
+   ],
+   "peruste": "kaksi asiasanaa on liimautunut yhteen (välissä kenttätunnus A*); kumpikin on aineiston tavallinen asiasana"
+  },
+  "KATTILAA*RUPTUURISOTA": {
+   "asiasanat": [
+    "KATTILA",
+    "RUPTUURISOTA"
+   ],
+   "peruste": "kaksi asiasanaa on liimautunut yhteen (välissä kenttätunnus A*); kumpikin on aineiston tavallinen asiasana"
+  },
+  "KUUDENNUSMIESLAITOSA*PAPPI": {
+   "asiasanat": [
+    "KUUDENNUSMIESLAITOS",
+    "PAPPI"
+   ],
+   "peruste": "kaksi asiasanaa on liimautunut yhteen (välissä kenttätunnus A*); kumpikin on aineiston tavallinen asiasana"
+  },
+  "POPULISL*rytkö E*Brusius": {
+   "asiasanat": [
+    "POPULI"
+   ],
+   "talonpojat": [
+    [
+     "rytkö",
+     "Brusius",
+     ""
+    ]
+   ],
+   "peruste": "asiasanan perässä on henkilön tiedot (kenttätunnukset SL* sukunimi ja E* etunimi); henkilö ei ole jutun muissa tiedoissa"
+  },
+  "SOLVAUSSL*Silfwoinen E*Anders": {
+   "asiasanat": [
+    "SOLVAUS"
+   ],
+   "talonpojat": [
+    [
+     "Silfwoinen",
+     "Anders",
+     ""
+    ]
+   ],
+   "peruste": "asiasanan perässä on henkilön tiedot (kenttätunnukset SL* sukunimi ja E* etunimi); henkilö ei ole jutun muissa tiedoissa"
+  },
+  "RAJANKÄYNTI, TEKNIIKKA JA SEREMONIATO*maariidan katsastus": {
+   "asiasanat": [
+    "RAJANKÄYNTI, TEKNIIKKA JA SEREMONIAT",
+    "maariidan katsastus"
+   ],
+   "peruste": "asiasanan perässä on huomautus (kenttätunnus O*); se on säilytetty omana asiasananaan, koska sille ei ole muuta kenttää"
+  },
+  "SL*Mauroinen E*Thomas": {
+   "talonpojat": [
+    [
+     "Mauroinen",
+     "Thomas",
+     ""
+    ]
+   ],
+   "peruste": "asiasanakentässä on henkilön tiedot (kenttätunnukset SL* sukunimi, E* etunimi, I* isännimi); henkilö ei ole jutun muissa tiedoissa"
+  },
+  "SL*Sämäinen E*Jakob": {
+   "talonpojat": [
+    [
+     "Sämäinen",
+     "Jakob",
+     ""
+    ]
+   ],
+   "peruste": "asiasanakentässä on henkilön tiedot (kenttätunnukset SL* sukunimi, E* etunimi, I* isännimi); henkilö ei ole jutun muissa tiedoissa"
+  },
+  "HL*Bulgui E*Christian": {
+   "saatylaiset": [
+    "Bulgui, Christian"
+   ],
+   "peruste": "asiasanakentässä on henkilön tiedot (kenttätunnukset SL* sukunimi, E* etunimi, I* isännimi); henkilö ei ole jutun muissa tiedoissa; sijoitettu säätyläisiin, koska sama henkilö on muualla aineistossa säätyläisenä (Bulguj, Christian, skrifware)"
+  },
+  "RE*Gabriel I*Frantzsson": {
+   "saatylaiset": [
+    "Gabriel Frantzsson"
+   ],
+   "peruste": "asiasanakentässä on henkilön tiedot (etunimi ja isännimi); sukunimeä ei ole, joten henkilö on sijoitettu säätyläisiin, joiden luettelossa sukunimettömät nimet ovat tavallisia; talonpoikien tiedoissa on aina sukunimi"
+  },
+  "Ahokas E*Christer": {
+   "talonpojat": [
+    [
+     "Ahokas",
+     "Christer",
+     ""
+    ]
+   ],
+   "peruste": "asiasanakentässä on henkilön tiedot (kenttätunnukset SL* sukunimi, E* etunimi, I* isännimi); henkilö ei ole jutun muissa tiedoissa"
+  },
+  "Hoppenstång E*Simon": {
+   "saatylaiset": [
+    "Hoppenstång, Simon"
+   ],
+   "peruste": "asiasanakentässä on henkilön tiedot (kenttätunnukset SL* sukunimi, E* etunimi, I* isännimi); henkilö ei ole jutun muissa tiedoissa; sijoitettu säätyläisiin, koska sama henkilö on muualla aineistossa säätyläisenä (Hoppenstong, Simon, inspector)"
+  },
+  "Ikoin E*Jören I*Larsson": {
+   "talonpojat": [
+    [
+     "Ikoin",
+     "Jören Larsson",
+     ""
+    ]
+   ],
+   "peruste": "asiasanakentässä on henkilön tiedot (kenttätunnukset SL* sukunimi, E* etunimi, I* isännimi); henkilö ei ole jutun muissa tiedoissa"
+  },
+  "Koirain E*Grels": {
+   "talonpojat": [
+    [
+     "Koirain",
+     "Grels",
+     ""
+    ]
+   ],
+   "peruste": "asiasanakentässä on henkilön tiedot (kenttätunnukset SL* sukunimi, E* etunimi, I* isännimi); henkilö ei ole jutun muissa tiedoissa"
+  },
+  "Silfwoinen E*Anders": {
+   "talonpojat": [
+    [
+     "Silfwoinen",
+     "Anders",
+     ""
+    ]
+   ],
+   "peruste": "asiasanakentässä on henkilön tiedot (kenttätunnukset SL* sukunimi, E* etunimi, I* isännimi); henkilö ei ole jutun muissa tiedoissa"
+  },
+  "Turuinen E*Petter": {
+   "talonpojat": [
+    [
+     "Turuinen",
+     "Petter",
+     ""
+    ]
+   ],
+   "peruste": "asiasanakentässä on henkilön tiedot (kenttätunnukset SL* sukunimi, E* etunimi, I* isännimi); henkilö ei ole jutun muissa tiedoissa"
+  },
+  "Tuunain E*Bertill": {
+   "talonpojat": [
+    [
+     "Tuunain",
+     "Bertill",
+     ""
+    ]
+   ],
+   "peruste": "asiasanakentässä on henkilön tiedot (kenttätunnukset SL* sukunimi, E* etunimi, I* isännimi); henkilö ei ole jutun muissa tiedoissa"
+  },
+  "P*Alakumo by": {
+   "paikat": [
+    [
+     "Alakumo by",
+     "kylä"
+    ]
+   ],
+   "peruste": "asiasanakentässä on paikannimi; paikka ei ole jutun muissa tiedoissa (kenttätunnus P*); tyyppi kylä kuten paikannimikortiston muissa by-loppuisissa nimissä"
+  },
+  "Kexholm": {
+   "paikat": [
+    [
+     "Kexholm",
+     "kaupunki"
+    ]
+   ],
+   "peruste": "asiasanakentässä on paikannimi; paikka ei ole jutun muissa tiedoissa; tyyppi kaupunki kuten paikannimikortistossa"
+  },
+  "Risuwaranpää": {
+   "paikat": [
+    [
+     "Risuwaranpää",
+     ""
+    ]
+   ],
+   "peruste": "asiasanakentässä on paikannimi; paikka ei ole jutun muissa tiedoissa; paikan tyyppi ei ole tiedossa"
   }
  },
  "lehdet": {
