@@ -1,0 +1,77 @@
+{
+ "kuvaus": "Käsin tehdyt korjaukset kortiston tietoihin. scripts/build_data.py lukee tämän tiedoston. viitteet: korjattu viite, kun lähteen viite on virheellinen (ylimääräistä tekstiä tai merkkejä); vertailussa välilyönneillä ja kirjainkoolla ei ole merkitystä, ja sovelluksessa näytetään korjattu viite. lehdet: jutun oikea lehti, kun kortin lehtinumerossa on kirjoitusvirhe (näytettävä viite pysyy alkuperäisenä; korjattua lehteä käytetään juttujen järjestämiseen ja kuvan arviointiin). paivaykset: käräjien päiväys niteen otsikon mukaan, kun kortiston päiväys on väärä; avain on nide/käräjien alkulehti.",
+ "viitteet": {
+  "gg1/1072v/3HE*Simon  I*Matt": {
+   "viite": "gg1/1072v/3",
+   "peruste": "juttunumeron perässä on ylimääräistä tekstiä (hakusanat.csv, 7 riviä); lehdellä 1072 on juttu 2 ja lehdellä 1072v jutut 4 ja 5, eikä juttua 3 ole muualla"
+  },
+  "gg1/1072v/3HE": {
+   "viite": "gg1/1072v/3",
+   "peruste": "sama juttu tiedostossa tth.csv (1 rivi)"
+  },
+  "gg1/1182v/\"": {
+   "viite": "gg1/1182v/2",
+   "peruste": "juttunumeron paikalla on lainausmerkki, joka on näppäimistöllä numeron 2 yläpuolella; lehdellä 1182v ovat A ja 1, ja seuraava juttu 3 on lehdellä 1183 (hakusanat.csv 12, ttsl.csv 15 ja tth.csv 10 riviä)"
+  },
+  "gg1/899/v/35": {
+   "viite": "gg1/899v/35",
+   "peruste": "verso-merkki on erotettu lehtinumerosta kauttaviivalla; seuraava juttu 36 on lehdellä 899v (hakusanat.csv 3, ttsl.csv 1 ja tth.csv 1 rivi)"
+  },
+  "gg2/860//18": {
+   "viite": "gg2/860/18",
+   "peruste": "kaksi kauttaviivaa; kortti on päivätty Sakkolan käräjille 17.–18.2.1679, joiden viimeinen muu juttu on 17 lehdellä 858v (hakusanat.csv, 1 rivi)"
+  },
+  "gg8/86/B*": {
+   "viite": "gg8/86/B",
+   "peruste": "B-merkinnän perässä on tähti; lehdellä 86 ovat käräjien A ja jutut 1 ja 2, eikä muuta B-merkintää ole (hakusanat.csv, 1 rivi)"
+  }
+ },
+ "lehdet": {
+  "gg2/9433/17": {
+   "lehti": "943",
+   "peruste": "saman käräjän jutut 16 ja 18 ovat lehdillä 943 ja 943v"
+  },
+  "gg2/7788/2": {
+   "lehti": "778",
+   "peruste": "saman käräjän jutut 1 ja 3 ovat lehdillä 778 ja 778v"
+  },
+  "gg1/185/4": {
+   "lehti": "1185",
+   "peruste": "saman käräjän jutut 3 ja 5 ovat lehdillä 1184v ja 1185"
+  },
+  "gg11/4/12": {
+   "lehti": "44",
+   "peruste": "saman käräjän jutut 11 ja 13 ovat lehdillä 43v ja 44; tarkka lehti on arvio"
+  },
+  "gg1/233/B": {
+   "lehti": "235",
+   "peruste": "käräjien A-merkintä ja otsikko ovat lehdellä 235; lehdillä 233–234v on vielä edellisten käräjien jutut 17–22"
+  },
+  "gg1/233/1": {
+   "lehti": "235",
+   "peruste": "sama kuin gg1/233/B"
+  }
+ },
+ "paivaykset": {
+  "gg1/71v": {
+   "aika": "1674.09.14-15",
+   "peruste": "otsikko kuvalla 84: Anno 1674 den 14 och 15 Septemb: … Pelgijärfui Pogost. Kortistossa edellisten käräjien päiväys 1674.09.10-11."
+  },
+  "gg1/893": {
+   "aika": "1666.02.09-12",
+   "peruste": "otsikko kuvalla 910: Anno 1666 den 9 10 à 12 Februarij … PelgiJärfwij, Ilomants och suojärfwi. Kortistossa edellisten käräjien päiväys 1666.01.29-30."
+  },
+  "gg1/937": {
+   "aika": "1666.08.09-10",
+   "peruste": "otsikko kuvalla 954: Anno 1666 den 9 och 9 Augusti (koneluku) … Örnholm, Rautus Sochn. Kuukausi otsikosta, päivät kortista; kortistossa 1666.03.09-10."
+  },
+  "gg2/425v": {
+   "aika": "1682.09.30-10.02",
+   "peruste": "otsikko kuvalla 435: Anno 1682 den 30 septemb: och 2 octob: … Jackimawara och Ugoniemj. Kortistossa edellisten käräjien päiväys 1682.09.25-26."
+  },
+  "gg2/1060": {
+   "aika": "1678.03.01-02",
+   "peruste": "otsikko kuvalla 1074: Anno 1678, den 1 och 2 Martij … Tiurala Pogast. Kortistossa edellisten käräjien päiväys 1678.02.22-23."
+  }
+ }
+}
