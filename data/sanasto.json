@@ -1,0 +1,2758 @@
+{
+ "kuvaus": "Arvojen ja ammattien sanasto. scripts/build_data.py lukee tämän tiedoston. Jokaisella hakumuodolla on luettelo kortiston kirjoitusasuista (asut, pienillä kirjaimilla; vertailussa kirjainkoolla ei ole väliä). Haku kentässä Arvo tai ammatti osuu hakumuotoon ja sen hakusanoihin (hakusanat): yhdistetyn hakumuodon osat perusmuodossa (kirkkoherran poika: kirkkoherra, poika) tai toinen nimitys samalle asialle (arrendaattori: veronvuokraaja). Sama kirjoitusasu voi kuulua useaan hakumuotoon, jos merkinnässä on kaksi arvoa (borgmestare, arrendator). Toisen henkilön arvo (isäntä, puoliso, isä) ei ole henkilön oma arvo: sellaisella merkinnällä on yhdistetty hakumuoto ryhmässä Sukulaiset ja palvelijat. Suomennokset ovat tulkintoja 1600-luvun ruotsin virka- ja ammattinimikkeistä, eikä niitä ole tarkistettu lähteistä; huom kertoo alkukielisen sanan tai epävarmuuden. Kirjoitusasut, joita ei ole luettelossa (vapaat kuvaukset, nimet, harvinaiset nimikkeet), löytyvät vain tekstihaulla. Ryhmä (ryhma) on vain luettavuutta varten.",
+ "hakumuodot": [
+  {
+   "hakumuoto": "kirkkoherra",
+   "ryhma": "Papisto ja kirkko",
+   "asut": [
+    "kyrckioheerde",
+    "kyrckieheerde",
+    "kirkkoherra",
+    "pastor",
+    "kyrckioherde",
+    "kyrkoherde",
+    "kyrckioheerden",
+    "kyrkioheerde",
+    "kyrkoheerde",
+    "kyrckieherde",
+    "kyrkioherde",
+    "kyrkieheerde",
+    "kyrckeheerde",
+    "kyrckieheerden",
+    "kyrckioheerde, sahl.",
+    "kyrckioheerde, salig",
+    "kyrckioheerde i jougio",
+    "kyrckoherde",
+    "förre kyrckioheerde",
+    "sahl. kyrckioheerde",
+    "pastoris",
+    "pastore",
+    "kyrkieheerden",
+    "kyrkieherde",
+    "prousten och kyrckioheerden",
+    "kyckioheerde",
+    "kyrckoheerde, salig",
+    "pastor ?",
+    "pastor, salig",
+    "kyrckeheerden",
+    "sal. kyrckioheerde",
+    "kyrckioheered",
+    "förre kyrkoherden",
+    "kyrkoherde salig",
+    "kkyrckioheerde",
+    "kyrckiheerde",
+    "kyrckieheerden .. johan sylves",
+    "kyrckieherdens her matthiae si",
+    "för dette kyrckioheerde",
+    "kyrkoherde (?)",
+    "kyrckioheerde ?",
+    "prosten och kyrckieheerde i ke",
+    "sahl kyrkieherde",
+    "kyrckioheerede",
+    "kyrkioherde, salig",
+    "rautun kirkkoherra, entinen sa"
+   ]
+  },
+  {
+   "hakumuoto": "kappalainen",
+   "ryhma": "Papisto ja kirkko",
+   "asut": [
+    "caplan",
+    "capplan",
+    "capellan",
+    "kappalainen",
+    "cappellan",
+    "cappelan",
+    "caplanen",
+    "sacellanus",
+    "kaplan",
+    "för detta cappellan",
+    "rautun kappalainen",
+    "entinen kappalainen",
+    "förrige cappalan",
+    "capplan, ent. coadjutor i kaso",
+    "förre cappellan",
+    "sacellan",
+    "comministro i kexholm johanne",
+    "caplan ?"
+   ]
+  },
+  {
+   "hakumuoto": "lukkari",
+   "ryhma": "Papisto ja kirkko",
+   "asut": [
+    "klockare",
+    "klåckare",
+    "lukkari",
+    "förrige klåckare",
+    "klåckaren peter kuicka i illia",
+    "entinen lukkari"
+   ]
+  },
+  {
+   "hakumuoto": "ortodoksipappi",
+   "ryhma": "Papisto ja kirkko",
+   "huom": "ryske prästen",
+   "asut": [
+    "ryske prästen",
+    "ryske presten",
+    "ortodoksinen pappi",
+    "rysk präst",
+    "rysk prestman",
+    "ryske kyrckioheerde",
+    "ryska prästen"
+   ]
+  },
+  {
+   "hakumuoto": "tiakka",
+   "ryhma": "Papisto ja kirkko",
+   "huom": "ortodoksisen seurakunnan diakoni tai lukkari",
+   "asut": [
+    "tiakka",
+    "diac",
+    "diack",
+    "diach",
+    "diak",
+    "ryska diac",
+    "den ryske diaken",
+    "ryske diaken"
+   ]
+  },
+  {
+   "hakumuoto": "rovasti",
+   "ryhma": "Papisto ja kirkko",
+   "asut": [
+    "prost",
+    "proust",
+    "prosten",
+    "prousten och kyrckioheerden",
+    "proubst",
+    "prosten, magister",
+    "prost, magister",
+    "prosten och kyrckieheerde i ke",
+    "rovasti"
+   ]
+  },
+  {
+   "hakumuoto": "pappi",
+   "ryhma": "Papisto ja kirkko",
+   "asut": [
+    "pappi",
+    "präst",
+    "en prästeman"
+   ]
+  },
+  {
+   "hakumuoto": "apulaispappi",
+   "ryhma": "Papisto ja kirkko",
+   "huom": "coadjutor; suomennos epävarma",
+   "asut": [
+    "coadjutor",
+    "capplan, ent. coadjutor i kaso"
+   ]
+  },
+  {
+   "hakumuoto": "piispa",
+   "ryhma": "Papisto ja kirkko",
+   "asut": [
+    "biskop",
+    "bijskop"
+   ]
+  },
+  {
+   "hakumuoto": "maisteri",
+   "ryhma": "Papisto ja kirkko",
+   "asut": [
+    "magister",
+    "mag.",
+    "magister, consistorij fullmech",
+    "prosten, magister",
+    "prost, magister"
+   ]
+  },
+  {
+   "hakumuoto": "varakirkkoherra",
+   "ryhma": "Papisto ja kirkko",
+   "asut": [
+    "vice pastor",
+    "vice-pastor",
+    "vice kyrckieheerde",
+    "vivepastor",
+    "vice-pastoris",
+    "vicepastor",
+    "vice-kyrckieheerden",
+    "vice pastoren"
+   ]
+  },
+  {
+   "hakumuoto": "teini",
+   "ryhma": "Papisto ja kirkko",
+   "huom": "djäkne: koululainen",
+   "asut": [
+    "diekne",
+    "teini",
+    "een diekn"
+   ]
+  },
+  {
+   "hakumuoto": "rykmentinpastori",
+   "ryhma": "Papisto ja kirkko",
+   "asut": [
+    "regementz pastore"
+   ]
+  },
+  {
+   "hakumuoto": "inspehtori",
+   "ryhma": "Kruunun ja läänitysten virkamiehet",
+   "asut": [
+    "inspector",
+    "inspehtori",
+    "inspectoren",
+    "inpsector",
+    "inspectori",
+    "inspehtori, virkamies",
+    "betient och inspector",
+    "insoector",
+    "hoppman och inspector",
+    "före detta inspectoren",
+    "inpector",
+    "inspector öfwer sordawala gref",
+    "inspector?",
+    "inspehtori (törneskiöldin)",
+    "inspector, kronobefahlningzman",
+    "inspectör"
+   ]
+  },
+  {
+   "hakumuoto": "amtmanni",
+   "ryhma": "Kruunun ja läänitysten virkamiehet",
+   "huom": "amtman ja amptförwaltare",
+   "asut": [
+    "amptman",
+    "amptförwaltare",
+    "amtman",
+    "ambtman",
+    "amptförwaltaren",
+    "ambtförwaltare",
+    "amptförwaltere",
+    "f.d. amptman",
+    "ampförwaltare",
+    "salig amptman",
+    "amptförwatare",
+    "för dette amptförwaltare",
+    "före detta amptförwaltare",
+    "amptförwaltare, förre",
+    "amptförwaltare ?",
+    "ambtman på chronoborgh",
+    "amptförwalltaren",
+    "förrige amptman",
+    "före detta amptmannen",
+    "amptzförwaltaren",
+    "förre amptman",
+    "amptman, sal.",
+    "förre ambtförwaltaren",
+    "ambtförwaltaren"
+   ]
+  },
+  {
+   "hakumuoto": "kruununvouti",
+   "ryhma": "Kruunun ja läänitysten virkamiehet",
+   "asut": [
+    "cronones befahlningzman",
+    "cronones befalningzman",
+    "cronones befallningzman",
+    "kruununvouti",
+    "cronones befalningsman",
+    "chronones befalningzman",
+    "cronones befahlningsman",
+    "cronones befalningman",
+    "crononens befalningzman och in",
+    "crononens befalningzman",
+    "chronones befalningsman",
+    "cronoes befahlningzman",
+    "cronones befahl.z",
+    "cronones befal.n",
+    "cronones befalninghman",
+    "cronones befahllningzman",
+    "hopman, cronones befahlningzma",
+    "cronones befahlningzman, borgm",
+    "crononens befallningzman",
+    "landzbefallningzman",
+    "borgmästare, cronones befahlni",
+    "entinen kruununvouti",
+    "inspector, kronobefahlningzman"
+   ]
+  },
+  {
+   "hakumuoto": "arrendaattori",
+   "ryhma": "Kruunun ja läänitysten virkamiehet",
+   "hakusanat": [
+    "veronvuokraaja"
+   ],
+   "huom": "löytyy myös sanalla veronvuokraaja",
+   "asut": [
+    "arrendator",
+    "arrendaattori",
+    "arredator",
+    "för detta arrendator",
+    "borgmestare, arrendator",
+    "arendator",
+    "håpman och arrendator",
+    "veronvuokraaja",
+    "arrendator öfwer tochmajärfwi",
+    "arrendator, sahl.",
+    "arrendatoren",
+    "arrnedator",
+    "borgmestare och arrendator",
+    "f.d. arrendator",
+    "hopman och arrendator",
+    "capitein och arrendator",
+    "arrendatoren öfwer cronones la",
+    "leutenambt, arrendator",
+    "arrendator, förre",
+    "underlagman och arrendator",
+    "arrendator, salig",
+    "frelse arrendator",
+    "förre arendatoren hopman",
+    "borgmestaren och arrendatoren",
+    "majoren, arrendator",
+    "f.d. arendator",
+    "borgmästare och arrendator"
+   ]
+  },
+  {
+   "hakumuoto": "maaherra",
+   "ryhma": "Kruunun ja läänitysten virkamiehet",
+   "asut": [
+    "landzhöfding",
+    "maaherra",
+    "landshöfding",
+    "landshöfdingh",
+    "landzhöfdingen",
+    "för detta landzhöfdingen i wij",
+    "maaherra, salig",
+    "landshöfding i wijborgh",
+    "ladzhöfding",
+    "entinen maaherra",
+    "landzhöfdingh",
+    "maaherra, edesmennyt",
+    "baron och landzhöfding",
+    "för dette landzhöfdingen i wij"
+   ]
+  },
+  {
+   "hakumuoto": "hopmanni",
+   "ryhma": "Kruunun ja läänitysten virkamiehet",
+   "huom": "hopman, myös höfwitzman",
+   "asut": [
+    "hopman",
+    "hoppman",
+    "håpman",
+    "hopmanni",
+    "höfwitzman",
+    "håpman och arrendator",
+    "höfwitzmannen",
+    "hoppman och inspector",
+    "hoppmn",
+    "hoppman sahl.",
+    "hopman och arrendator",
+    "för detta hoppman",
+    "hopman, cronones befahlningzma",
+    "höfuetzmannen",
+    "hopman, sal.",
+    "slotzhöfwitzman",
+    "förre arendatoren hopman"
+   ]
+  },
+  {
+   "hakumuoto": "siltavouti",
+   "ryhma": "Kruunun ja läänitysten virkamiehet",
+   "asut": [
+    "brofougde",
+    "broofougde",
+    "siltavouti",
+    "skytte och brofougde",
+    "brofougden",
+    "lijnwäfware, brofougde",
+    "förra brofougden",
+    "entinen siltavouti",
+    "nembdeman, brofougde",
+    "för detta brofougde",
+    "förare, ehdotettu siltavoudiks",
+    "f.d. brofougde"
+   ]
+  },
+  {
+   "hakumuoto": "vouti",
+   "ryhma": "Kruunun ja läänitysten virkamiehet",
+   "huom": "befallningsman ilman määrettä: kruunun tai läänityksen vouti",
+   "asut": [
+    "befahlningzman",
+    "befalningsman",
+    "befalningzman",
+    "befallningzman",
+    "vouti",
+    "befahlningsman",
+    "fougden",
+    "befallningsman",
+    "fougde",
+    "tillförordnade befahlningzman",
+    "fougden uthi söder lähn",
+    "borgmestare, befalningzman",
+    "befalningzman öfuer kexholm oc",
+    "fougde öffuer landhbönderna i",
+    "entinen vouti",
+    "förrige befalningzman",
+    "borgmästare, befahlningzman",
+    "käkisalmen läänin entinen vout",
+    "fougden öffuer räisälä pågost",
+    "salig befallningzman",
+    "rije fougde",
+    "fordom befahlningzman",
+    "befalningzsman"
+   ]
+  },
+  {
+   "hakumuoto": "kirjuri",
+   "ryhma": "Kruunun ja läänitysten virkamiehet",
+   "asut": [
+    "skrifware",
+    "skrijfware",
+    "fogdeskrijfware",
+    "slotzskrifware",
+    "constapel ?, skriffware",
+    "underskrefware",
+    "hwradh schrifware",
+    "underskrifware",
+    "munsterskrifware",
+    "lantzshriffuaren",
+    "stadhz skriffuaren",
+    "cammarskrifware",
+    "schrifwere",
+    "kihlakunnankirjuri",
+    "munsterskrijfware",
+    "herskapz skrifwere",
+    "landzskrifwaren",
+    "skrijfware, constapel",
+    "schrifware"
+   ]
+  },
+  {
+   "hakumuoto": "kirjanpitäjä",
+   "ryhma": "Kruunun ja läänitysten virkamiehet",
+   "asut": [
+    "bookhållare",
+    "bokhållare",
+    "kirjanpitäjä",
+    "bookhållaren",
+    "före dette bookhållare",
+    "bookhollare",
+    "bockhållaren wäll:t erich mich",
+    "före detta landt bokhållare"
+   ]
+  },
+  {
+   "hakumuoto": "rajatarkastaja",
+   "ryhma": "Kruunun ja läänitysten virkamiehet",
+   "huom": "gränsinspektor",
+   "asut": [
+    "gräntzinspector",
+    "gräntzinspectoren",
+    "gräntz inspector",
+    "gräntz inspectoren",
+    "rajatarkastaja",
+    "gräntze inspectoren",
+    "fordom gräntz inspectoren",
+    "grentz inspectoren",
+    "gräntze inspectore",
+    "gräntze inspect.",
+    "gränts inspector",
+    "gräntze inspector",
+    "gräntzinspectören",
+    "grentzinspector",
+    "gräntz inspectör",
+    "grentz inspetor"
+   ]
+  },
+  {
+   "hakumuoto": "rentmestari",
+   "ryhma": "Kruunun ja läänitysten virkamiehet",
+   "huom": "räntmästare: rahastonhoitaja",
+   "asut": [
+    "rentemestare",
+    "räntemestare",
+    "rentmestare",
+    "rentemestere",
+    "räntmestare",
+    "räntemestaren",
+    "ränttemestaren",
+    "renttmestare",
+    "ränttmestaren i narffuen",
+    "ränttemestare",
+    "ränttmestare",
+    "ränthemestare",
+    "rändte mestere",
+    "rändtemestare",
+    "ränttemest.",
+    "räntemestere"
+   ]
+  },
+  {
+   "hakumuoto": "maavouti",
+   "ryhma": "Kruunun ja läänitysten virkamiehet",
+   "asut": [
+    "maavouti",
+    "entinen maavouti"
+   ]
+  },
+  {
+   "hakumuoto": "nimismies",
+   "ryhma": "Kruunun ja läänitysten virkamiehet",
+   "asut": [
+    "nimismies",
+    "lendzman",
+    "entinen nimismies",
+    "lentzman",
+    "lenzman",
+    "starosten eller lensman",
+    "lätzman",
+    "nimismiehenä sota-aikana"
+   ]
+  },
+  {
+   "hakumuoto": "komissaari",
+   "ryhma": "Kruunun ja läänitysten virkamiehet",
+   "asut": [
+    "commissarie",
+    "reductions commissarien",
+    "mantals skrifningz commissarie",
+    "mantals commissarie",
+    "komissaari",
+    "manttaalikomissaari",
+    "reduktions commissarie",
+    "mantalsskrifningz commissarie",
+    "manttals commissarie"
+   ]
+  },
+  {
+   "hakumuoto": "kartanonvouti",
+   "ryhma": "Kruunun ja läänitysten virkamiehet",
+   "asut": [
+    "gårdz fougde",
+    "gårdzfougde",
+    "kartanon vouti",
+    "gårdzfougden",
+    "vouti, kartanon entinen"
+   ]
+  },
+  {
+   "hakumuoto": "ulosottomies",
+   "ryhma": "Kruunun ja läänitysten virkamiehet",
+   "huom": "utridare; suomennos epävarma",
+   "asut": [
+    "uthrijdare",
+    "cronones uthrijdare"
+   ]
+  },
+  {
+   "hakumuoto": "kantokirjuri",
+   "ryhma": "Kruunun ja läänitysten virkamiehet",
+   "huom": "upbördsskrivare",
+   "asut": [
+    "upbördzskrifware",
+    "opbördzskrijfware",
+    "opbördzskrifware",
+    "verokirjuri",
+    "upbördsskrifware",
+    "upbördz skrifware",
+    "upbärdzskrifware",
+    "upbördzskijfware",
+    "uppbördzskrifware",
+    "för detta opbördzskrijfware"
+   ]
+  },
+  {
+   "hakumuoto": "virkailija",
+   "ryhma": "Kruunun ja läänitysten virkamiehet",
+   "huom": "betjänt: läänityksen tai herran virkailija; suomennos epävarma",
+   "asut": [
+    "betient",
+    "betient och inspector",
+    "herrskapz betient",
+    "grefskapz betient",
+    "frelse betienter",
+    "herskapz betientz fullmechtige",
+    "herskaps betientter",
+    "betiente"
+   ]
+  },
+  {
+   "hakumuoto": "tarkastaja",
+   "ryhma": "Kruunun ja läänitysten virkamiehet",
+   "huom": "besökare: tullin tai komppanian tarkastaja; suomennos epävarma",
+   "asut": [
+    "besökiare",
+    "besökare",
+    "compagnietz besökiare"
+   ]
+  },
+  {
+   "hakumuoto": "käskynhaltija",
+   "ryhma": "Kruunun ja läänitysten virkamiehet",
+   "huom": "ståthållare",
+   "asut": [
+    "ståthållare",
+    "ståthållare widh nyien skantz",
+    "ståthållaren inyien och öfwer",
+    "ståthållar",
+    "stådthållare",
+    "stådthållaren widh nyien skant",
+    "käskynhaltija",
+    "ståthållaren"
+   ]
+  },
+  {
+   "hakumuoto": "tupakkakomppanian tarkastaja",
+   "ryhma": "Kruunun ja läänitysten virkamiehet",
+   "asut": [
+    "tobakz compagnietz besökiare",
+    "tobakz compagnietz inspector",
+    "tobakz besökiare",
+    "tobackz compagnietz inspectore",
+    "tobakz inspector",
+    "tobackz besökiare",
+    "tobakz compagnietz betient",
+    "tobackz compagnietz betient",
+    "tobakzbesökiare",
+    "tobackzbesökiare"
+   ]
+  },
+  {
+   "hakumuoto": "valtuutettu",
+   "ryhma": "Kruunun ja läänitysten virkamiehet",
+   "asut": [
+    "valtuutettu",
+    "hebla biörckhultz fullmechtige",
+    "wachwoja fullmektige",
+    "herskapz betientz fullmechtige",
+    "cronones fullmechtige",
+    "veljensä valtuuttamana",
+    "ombudzman"
+   ]
+  },
+  {
+   "hakumuoto": "tilanhoitaja",
+   "ryhma": "Kruunun ja läänitysten virkamiehet",
+   "huom": "förvaltare; suomennos epävarma",
+   "asut": [
+    "förwaltere",
+    "förwaltare",
+    "förualtaren öffuer räisälä soc",
+    "rådsförwaltare",
+    "förwaltaren"
+   ]
+  },
+  {
+   "hakumuoto": "voudinmies",
+   "ryhma": "Kruunun ja läänitysten virkamiehet",
+   "asut": [
+    "voudinmies"
+   ]
+  },
+  {
+   "hakumuoto": "hovimestari",
+   "ryhma": "Kruunun ja läänitysten virkamiehet",
+   "asut": [
+    "håfmestare",
+    "håffmestere",
+    "hoffmestare"
+   ]
+  },
+  {
+   "hakumuoto": "tallimestari",
+   "ryhma": "Kruunun ja läänitysten virkamiehet",
+   "asut": [
+    "stallmestare",
+    "stallemestare"
+   ]
+  },
+  {
+   "hakumuoto": "valvoja",
+   "ryhma": "Kruunun ja läänitysten virkamiehet",
+   "huom": "uppsyningsman; suomennos epävarma",
+   "asut": [
+    "opsyningzman",
+    "upsyningzman",
+    "uppsyningzman"
+   ]
+  },
+  {
+   "hakumuoto": "jahtivouti",
+   "ryhma": "Kruunun ja läänitysten virkamiehet",
+   "asut": [
+    "jachtfougde",
+    "jahtivouti",
+    "skalle fougden",
+    "skallfougde"
+   ]
+  },
+  {
+   "hakumuoto": "veronkantaja",
+   "ryhma": "Kruunun ja läänitysten virkamiehet",
+   "huom": "upbördsman",
+   "asut": [
+    "upbördzman",
+    "uppbördzman",
+    "uppbördsman",
+    "opbördzman",
+    "opbördzmannen"
+   ]
+  },
+  {
+   "hakumuoto": "sihteeri",
+   "ryhma": "Kruunun ja läänitysten virkamiehet",
+   "asut": [
+    "secreterare åt axel lillie",
+    "secreteraren",
+    "secreterare",
+    "stadzsecreterare",
+    "landz secretera"
+   ]
+  },
+  {
+   "hakumuoto": "revisori",
+   "ryhma": "Kruunun ja läänitysten virkamiehet",
+   "asut": [
+    "revisor",
+    "landt revisoren"
+   ]
+  },
+  {
+   "hakumuoto": "postimestari",
+   "ryhma": "Kruunun ja läänitysten virkamiehet",
+   "asut": [
+    "postimestari",
+    "postmestare"
+   ]
+  },
+  {
+   "hakumuoto": "kamreeri",
+   "ryhma": "Kruunun ja läänitysten virkamiehet",
+   "asut": [
+    "cammareren",
+    "cammareraren",
+    "camererare"
+   ]
+  },
+  {
+   "hakumuoto": "sotakomissaari",
+   "ryhma": "Kruunun ja läänitysten virkamiehet",
+   "huom": "generalkrigskommissarie",
+   "asut": [
+    "general krigh commissarien bar",
+    "sal. generalen..commissarien"
+   ]
+  },
+  {
+   "hakumuoto": "alivouti",
+   "ryhma": "Kruunun ja läänitysten virkamiehet",
+   "asut": [
+    "undher foudhe",
+    "underfougde"
+   ]
+  },
+  {
+   "hakumuoto": "kihlakunnanvouti",
+   "ryhma": "Kruunun ja läänitysten virkamiehet",
+   "asut": [
+    "häredzfougde"
+   ]
+  },
+  {
+   "hakumuoto": "lainlukija",
+   "ryhma": "Oikeuslaitos",
+   "asut": [
+    "lagläsare",
+    "lainlukija",
+    "lagläsare, salig",
+    "laghläsare",
+    "lagl.",
+    "laghlässere",
+    "lainlukija (v. 1648)",
+    "lainlukija, vainaja",
+    "borgmestare, lagläsare",
+    "laghlessare",
+    "laghlesare",
+    "lagläsare ?"
+   ]
+  },
+  {
+   "hakumuoto": "kihlakunnantuomari",
+   "ryhma": "Oikeuslaitos",
+   "asut": [
+    "häradzhöfding",
+    "heredzhöfding",
+    "häradshöfding",
+    "häradzhöfding utöfwer kexholms",
+    "assessoren och häredzhöfdingen",
+    "häradzhöfdingh",
+    "häradshövding",
+    "heradzhöfding",
+    "häredz höfding",
+    "herrdezhöfdingh",
+    "häradzhöfdingen"
+   ]
+  },
+  {
+   "hakumuoto": "asessori",
+   "ryhma": "Oikeuslaitos",
+   "asut": [
+    "assessoren",
+    "assesor",
+    "assessor",
+    "assesoris uthj den högl. kongl",
+    "assesoris uthj den högl.e kong",
+    "assessoren och häredzhöfdingen",
+    "asessoren",
+    "assesoris wid åbo hofrätt, hwr",
+    "accessoris uthj dhe högl. kong",
+    "assessoris",
+    "asessori"
+   ]
+  },
+  {
+   "hakumuoto": "maaviskaali",
+   "ryhma": "Oikeuslaitos",
+   "asut": [
+    "landz fiscal",
+    "landzfiscal",
+    "landt fiscal",
+    "landz fiscalen",
+    "landtfiscal",
+    "landzfiscalen",
+    "landhfiscal",
+    "landt fiscalen"
+   ]
+  },
+  {
+   "hakumuoto": "alilaamanni",
+   "ryhma": "Oikeuslaitos",
+   "asut": [
+    "alilaamanni",
+    "underlagman",
+    "under laghman",
+    "underlagman och arrendator"
+   ]
+  },
+  {
+   "hakumuoto": "laamanni",
+   "ryhma": "Oikeuslaitos",
+   "asut": [
+    "lagman",
+    "lagman öfwer carelen",
+    "baron, öfwerlagman",
+    "öfwerlagman"
+   ]
+  },
+  {
+   "hakumuoto": "varapresidentti",
+   "ryhma": "Oikeuslaitos",
+   "asut": [
+    "vice-praesident",
+    "vice praesident",
+    "vice-praesidenten",
+    "vice praesidenten uthj kongl r"
+   ]
+  },
+  {
+   "hakumuoto": "advokaattiviskaali",
+   "ryhma": "Oikeuslaitos",
+   "asut": [
+    "advocat fiscal",
+    "advocat fiscalen",
+    "advoc. fiscal",
+    "advocat fiscalen uthj den kong"
+   ]
+  },
+  {
+   "hakumuoto": "viskaali",
+   "ryhma": "Oikeuslaitos",
+   "asut": [
+    "fiscal"
+   ]
+  },
+  {
+   "hakumuoto": "kamariviskaali",
+   "ryhma": "Oikeuslaitos",
+   "asut": [
+    "cammar fiscal",
+    "kammar fiscalen",
+    "kammarfiscalen"
+   ]
+  },
+  {
+   "hakumuoto": "tuomari",
+   "ryhma": "Oikeuslaitos",
+   "asut": [
+    "tuomari",
+    "häradzdomare",
+    "häradsdomare",
+    "domare",
+    "heredzdomare"
+   ]
+  },
+  {
+   "hakumuoto": "presidentti",
+   "ryhma": "Oikeuslaitos",
+   "asut": [
+    "praesident",
+    "president"
+   ]
+  },
+  {
+   "hakumuoto": "ratsumies",
+   "ryhma": "Sotilaat",
+   "asut": [
+    "ratsumies",
+    "ryttare",
+    "saksalainen ratsumies",
+    "ryttaren",
+    "ryttaren christoffer weiss ..",
+    "ryttaren christoffer weiss och",
+    "ratsumies ?",
+    "prästryttare",
+    "tyska ryttaren paul ossnabrygg",
+    "före detta ryttaren",
+    "sorlax hofz ryttaren",
+    "tyska ryttaren mattz pålack",
+    "wittenbergs ryttare",
+    "tysk ryttare christian kangiut",
+    "tysk ryttare hans polack el.r",
+    "prestaf, ryttare",
+    "een tysk ryttare timotheus fre",
+    "tyska ryttaren henrich wilpof",
+    "tyska ryttaren ernest hindrich",
+    "een tysk ryttare",
+    "tyske ryttare af her ryttmesta",
+    "ratsumies, vainaja",
+    "karannut ratsumies",
+    "tyska ryttaren",
+    "ryttaren .. uthaf hr. ryttmest",
+    "tyska ryttaren johan carl haan",
+    "tyska ryttaren carl haan",
+    "schiäldt tyske ryttaren matthi",
+    "för detta ryttaren",
+    "tyske ryttaren anders åkerman"
+   ]
+  },
+  {
+   "hakumuoto": "sotamies",
+   "ryhma": "Sotilaat",
+   "asut": [
+    "sotamies",
+    "soldat",
+    "sotilas",
+    "karannut nihti",
+    "pestattu sotamies",
+    "nihti",
+    "cronans soldat",
+    "cronones soldat",
+    "cronones soldat i kexholm",
+    "karannut nihti, uudisasukas",
+    "bryggaren såldaten johan metin",
+    "erotettu sotamies",
+    "entinen sotamies",
+    "soldate corporalen henrich rop",
+    "renki, pestattu sotamies",
+    "itsellinen, entinen sotamies",
+    "sotamies, vainaja",
+    "een soldat"
+   ]
+  },
+  {
+   "hakumuoto": "ratsumestari",
+   "ryhma": "Sotilaat",
+   "asut": [
+    "ryttmestare",
+    "ryttmestere",
+    "rytmestare",
+    "ryttmestaren",
+    "ratsumestari",
+    "ryttmestar",
+    "rytmestaren",
+    "ryttmesteren",
+    "ryttmestarens .. claes johan t",
+    "rytmestar"
+   ]
+  },
+  {
+   "hakumuoto": "kapteeni",
+   "ryhma": "Sotilaat",
+   "asut": [
+    "capitein",
+    "capten",
+    "captein",
+    "kapteeni",
+    "capit.",
+    "capiten",
+    "capitein och arrendator"
+   ]
+  },
+  {
+   "hakumuoto": "eversti",
+   "ryhma": "Sotilaat",
+   "asut": [
+    "öfwerste",
+    "eversti",
+    "öfwerst",
+    "öfverste",
+    "arthollerie öfwerste"
+   ]
+  },
+  {
+   "hakumuoto": "luutnantti",
+   "ryhma": "Sotilaat",
+   "asut": [
+    "liutenant",
+    "leutenampt",
+    "luutnantti",
+    "leutnampten",
+    "leutenampten",
+    "leut:",
+    "leutnampt",
+    "leutenambten",
+    "liutenanten",
+    "liutenent",
+    "luutnanti",
+    "leut.",
+    "arthollerie lietenant",
+    "leutnant",
+    "leutenambt, arrendator",
+    "löjtenant",
+    "leutenambt"
+   ]
+  },
+  {
+   "hakumuoto": "vänrikki",
+   "ryhma": "Sotilaat",
+   "asut": [
+    "fendrich",
+    "fendrichen",
+    "fendrich, befahlningzmans subs"
+   ]
+  },
+  {
+   "hakumuoto": "korpraali",
+   "ryhma": "Sotilaat",
+   "asut": [
+    "corporal",
+    "corporalen",
+    "korpraali",
+    "corpral",
+    "soldate corporalen henrich rop"
+   ]
+  },
+  {
+   "hakumuoto": "majuri",
+   "ryhma": "Sotilaat",
+   "huom": "överstevaktmästare",
+   "asut": [
+    "major",
+    "majuri",
+    "majuuri",
+    "arclimajoren",
+    "öffuerst wachtmestaren",
+    "majoren",
+    "stadz major",
+    "maijor",
+    "majoren, arrendator"
+   ]
+  },
+  {
+   "hakumuoto": "rykmentinmajoitusmestari",
+   "ryhma": "Sotilaat",
+   "asut": [
+    "regementzqwartermestare",
+    "regementz qwartermestare",
+    "regementz quartermestare",
+    "regementzqwarttermesteren",
+    "regementz qwarttermestare",
+    "regements kvartersmästare",
+    "regementzqwarttermestare",
+    "regementzqwartter mesteren",
+    "regementz cwartermesteren",
+    "regementzqwartermestere"
+   ]
+  },
+  {
+   "hakumuoto": "komendantti",
+   "ryhma": "Sotilaat",
+   "asut": [
+    "commendant",
+    "komendantti",
+    "commendanten",
+    "kommendantti"
+   ]
+  },
+  {
+   "hakumuoto": "profossi",
+   "ryhma": "Sotilaat",
+   "asut": [
+    "prophoss",
+    "profoss",
+    "landt profossen",
+    "prophos",
+    "prohhos",
+    "prophossen"
+   ]
+  },
+  {
+   "hakumuoto": "kornetti",
+   "ryhma": "Sotilaat",
+   "asut": [
+    "corneten",
+    "cornet"
+   ]
+  },
+  {
+   "hakumuoto": "sotilaskarkuri",
+   "ryhma": "Sotilaat",
+   "asut": [
+    "sotilaskarkuri",
+    "sotilaskarkuri, murhaaja"
+   ]
+  },
+  {
+   "hakumuoto": "sotamarsalkka",
+   "ryhma": "Sotilaat",
+   "asut": [
+    "fäldtmarskalk",
+    "fäldtmarskalcken",
+    "fälldtmarskallcken",
+    "fältmarskalken",
+    "fäldtmarskalken, greff:",
+    "fältmarskalken och generalgouv",
+    "fäldt marskalcken",
+    "fädtmarskalck",
+    "fälttmarskalk"
+   ]
+  },
+  {
+   "hakumuoto": "kenraali",
+   "ryhma": "Sotilaat",
+   "asut": [
+    "general",
+    "kenraali",
+    "generalen, friherre"
+   ]
+  },
+  {
+   "hakumuoto": "rakuuna",
+   "ryhma": "Sotilaat",
+   "asut": [
+    "dragon",
+    "rakuuna",
+    "afdanckat dragoun",
+    "dragon bonde"
+   ]
+  },
+  {
+   "hakumuoto": "vartija",
+   "ryhma": "Sotilaat",
+   "asut": [
+    "wachtkarlen",
+    "rajavartija",
+    "wacht karlen",
+    "hofzwachten thomas peerson jäs"
+   ]
+  },
+  {
+   "hakumuoto": "laivamies",
+   "ryhma": "Sotilaat",
+   "huom": "båtsman",
+   "asut": [
+    "båtzman"
+   ]
+  },
+  {
+   "hakumuoto": "kenraalimajuri",
+   "ryhma": "Sotilaat",
+   "asut": [
+    "general major",
+    "general maior",
+    "generalmajor"
+   ]
+  },
+  {
+   "hakumuoto": "arklimestari",
+   "ryhma": "Sotilaat",
+   "huom": "tykistön mestari",
+   "asut": [
+    "artollerimestare",
+    "archlimestaren",
+    "arcliemästare",
+    "arcklijemästare",
+    "arklimestare",
+    "arcklimestaren",
+    "archliemestaren"
+   ]
+  },
+  {
+   "hakumuoto": "everstiluutnantti",
+   "ryhma": "Sotilaat",
+   "asut": [
+    "öfwersteleunampten",
+    "öfwerleutenambten",
+    "arthollerie öfwerst liutenant",
+    "öfwersteleutenampt",
+    "öfwerst liut.t",
+    "öfwerstel.",
+    "öfwersteleut."
+   ]
+  },
+  {
+   "hakumuoto": "vääpeli",
+   "ryhma": "Sotilaat",
+   "asut": [
+    "feltwäbeln",
+    "feltwebell",
+    "feltwäbel",
+    "vääpeli",
+    "fältwabel"
+   ]
+  },
+  {
+   "hakumuoto": "konstaapeli",
+   "ryhma": "Sotilaat",
+   "huom": "tykistön aliupseeri",
+   "asut": [
+    "constapel",
+    "constapel ?, skriffware",
+    "skrijfware, constapel",
+    "constaplens i nyenskantz peter"
+   ]
+  },
+  {
+   "hakumuoto": "kapteeniluutnantti",
+   "ryhma": "Sotilaat",
+   "asut": [
+    "captenleut.",
+    "captein leute.t",
+    "capten leut.",
+    "capten leutnampt"
+   ]
+  },
+  {
+   "hakumuoto": "vahtimestari",
+   "ryhma": "Sotilaat",
+   "asut": [
+    "wachtmestare, salig",
+    "wachtemestaren",
+    "waktmestare ?",
+    "wachtmestarens sahl. sigfred j"
+   ]
+  },
+  {
+   "hakumuoto": "upseeri",
+   "ryhma": "Sotilaat",
+   "asut": [
+    "upseeri",
+    "aliupseeri"
+   ]
+  },
+  {
+   "hakumuoto": "majoitusmestari",
+   "ryhma": "Sotilaat",
+   "asut": [
+    "qwarttermestere",
+    "quartermestare",
+    "compagnieqwarteermestare"
+   ]
+  },
+  {
+   "hakumuoto": "rykmentinkirjuri",
+   "ryhma": "Sotilaat",
+   "asut": [
+    "regementz skrijfware",
+    "regementz shrifware",
+    "regementzskrifware"
+   ]
+  },
+  {
+   "hakumuoto": "muonamestari",
+   "ryhma": "Sotilaat",
+   "huom": "proviantmästare",
+   "asut": [
+    "pråfwiantmestare"
+   ]
+  },
+  {
+   "hakumuoto": "kenraaliadjutantti",
+   "ryhma": "Sotilaat",
+   "asut": [
+    "general adjutant"
+   ]
+  },
+  {
+   "hakumuoto": "kenraaliluutnantti",
+   "ryhma": "Sotilaat",
+   "asut": [
+    "general liutenant"
+   ]
+  },
+  {
+   "hakumuoto": "porvari",
+   "ryhma": "Kaupunkilaiset ja kauppa",
+   "asut": [
+    "borgare",
+    "porvari",
+    "bårgare",
+    "porvari ?",
+    "borgaren",
+    "borgare ?",
+    "ollut porvarina käkisalmessa j",
+    "sordawaldz borgare",
+    "entinen sortavalan porvari",
+    "porvari, epävarma",
+    "borgre"
+   ]
+  },
+  {
+   "hakumuoto": "pormestari",
+   "ryhma": "Kaupunkilaiset ja kauppa",
+   "asut": [
+    "borgmestare",
+    "borgmästare",
+    "borgmestere",
+    "pormestari",
+    "borgmestare, arrendator",
+    "borgmester",
+    "borgmestaren",
+    "borgmestare, lagläsare",
+    "borgmestare, befalningzman",
+    "borgmestare och arrendator",
+    "borgmestaren ifrån sordawala",
+    "borgmästare, befahlningzman",
+    "borgmästare, cronones befahlni",
+    "borgmestaren och arrendatoren",
+    "borgmästare och arrendator"
+   ]
+  },
+  {
+   "hakumuoto": "kauppias",
+   "ryhma": "Kaupunkilaiset ja kauppa",
+   "asut": [
+    "köpman",
+    "handelsman",
+    "kiöpman",
+    "rysk köpman",
+    "kauppias",
+    "handellsman",
+    "kauppias ?",
+    "aunukselaisen kulkukauppiaan p",
+    "handelssman",
+    "rysk kiöpman",
+    "kulkukauppias jutun sisällöstä",
+    "rådh och handelsman",
+    "laiton maakauppias"
+   ]
+  },
+  {
+   "hakumuoto": "raatimies",
+   "ryhma": "Kaupunkilaiset ja kauppa",
+   "asut": [
+    "rådman",
+    "rådhman",
+    "raatimies"
+   ]
+  },
+  {
+   "hakumuoto": "asukas",
+   "ryhma": "Kaupunkilaiset ja kauppa",
+   "huom": "inwånare",
+   "asut": [
+    "inwånare",
+    "inwånaren i kurckijåkj",
+    "inwånare i kurckijåkj",
+    "inwåhnaren .. i sårdawala",
+    "inwåhnare",
+    "inwånaren"
+   ]
+  },
+  {
+   "hakumuoto": "kaupunkilainen",
+   "ryhma": "Kaupunkilaiset ja kauppa",
+   "asut": [
+    "kaupunkilainen"
+   ]
+  },
+  {
+   "hakumuoto": "vapaaherra",
+   "ryhma": "Aateli ja valtakunnan virat",
+   "asut": [
+    "baron",
+    "paroni",
+    "baron och landtrådet",
+    "baron, öfwerlagman",
+    "generalen, friherre",
+    "baron och landzhöfding"
+   ]
+  },
+  {
+   "hakumuoto": "kreivi",
+   "ryhma": "Aateli ja valtakunnan virat",
+   "asut": [
+    "gref",
+    "greff",
+    "grefwe",
+    "fäldtherren greff",
+    "kreivi",
+    "fäldtmarskalken, greff:",
+    "rijkzmarskens h greff",
+    "general gouverneur, greff"
+   ]
+  },
+  {
+   "hakumuoto": "kenraalikuvernööri",
+   "ryhma": "Aateli ja valtakunnan virat",
+   "asut": [
+    "general gouverneur",
+    "general governeur",
+    "general guverneur",
+    "generalgouverneur, fäldtmarska",
+    "general gouverneuren och fäldt",
+    "generalguverneur",
+    "general gouvernör",
+    "generalgouverneur",
+    "kenraalikuvernööri",
+    "generalgouverneur och fäldtmar",
+    "för dette general gouverneur",
+    "fältmarskalken och generalgouv",
+    "general gouvernös",
+    "general gouverneur, salig",
+    "general gouverneur, greff"
+   ]
+  },
+  {
+   "hakumuoto": "valtaneuvos",
+   "ryhma": "Aateli ja valtakunnan virat",
+   "asut": [
+    "rijkz råd",
+    "rikz rådhet",
+    "rickzråd",
+    "rijkz rådet och legaten"
+   ]
+  },
+  {
+   "hakumuoto": "valtiovarainhoitaja",
+   "ryhma": "Aateli ja valtakunnan virat",
+   "huom": "riksskattmästare",
+   "asut": [
+    "rijkz skattmestare",
+    "rikz skattmestare"
+   ]
+  },
+  {
+   "hakumuoto": "kymmenniekka",
+   "ryhma": "Kylän ja pitäjän luottamustoimet",
+   "asut": [
+    "kymnek",
+    "kymmenniekka",
+    "kymmenick",
+    "kymmenck",
+    "kymneck",
+    "kymmeniek",
+    "kymmenicken",
+    "kymenck",
+    "kymmick",
+    "kymmenik",
+    "kymnick",
+    "kynek",
+    "kymneken",
+    "kymmenieken",
+    "kymmenck, före detta",
+    "för dette kymmick",
+    "kymmencken",
+    "kymmenijk",
+    "kymmenik ?",
+    "kymmennck",
+    "kymmenek"
+   ]
+  },
+  {
+   "hakumuoto": "starosta",
+   "ryhma": "Kylän ja pitäjän luottamustoimet",
+   "asut": [
+    "starosta",
+    "starost",
+    "starosten",
+    "entinen starosta",
+    "starosten eller lensman",
+    "staresten",
+    "staros"
+   ]
+  },
+  {
+   "hakumuoto": "lautamies",
+   "ryhma": "Kylän ja pitäjän luottamustoimet",
+   "huom": "myös laamanninoikeuden lautamiehet",
+   "asut": [
+    "lautamies",
+    "laamanninoikeuden lautamies",
+    "uusi lautamies",
+    "entinen lautamies",
+    "valittu lautamieheksi",
+    "kiteen lautamies",
+    "vanha lautamies",
+    "nembdeman hendrich turdinen ee",
+    "lagman nembdemannen",
+    "nembdeman, brofougde",
+    "12manen",
+    "entinen lautamies, jota rangai",
+    "een gammal nembdeman",
+    "vanha laamanninoikeuden lautam",
+    "laamaanninoikeuden lautamies",
+    "kyrkvärd och nemnbdeman"
+   ]
+  },
+  {
+   "hakumuoto": "kuudennusmies",
+   "ryhma": "Kylän ja pitäjän luottamustoimet",
+   "asut": [
+    "kuudennusmies",
+    "sexman",
+    "kyrckians sexman",
+    "kirkonisäntä",
+    "kyrckiena sexman",
+    "kyrckiornes 6man",
+    "kyrkvärd och nemnbdeman"
+   ]
+  },
+  {
+   "hakumuoto": "pristavi",
+   "ryhma": "Kylän ja pitäjän luottamustoimet",
+   "asut": [
+    "pristaf",
+    "pristavi",
+    "prestaf",
+    "prestafwen",
+    "prestaf, ryttare",
+    "entinen pristavi",
+    "prestaff",
+    "pristawen",
+    "pristav",
+    "prestaw",
+    "praestafwen",
+    "praestaf"
+   ]
+  },
+  {
+   "hakumuoto": "arviomies",
+   "ryhma": "Kylän ja pitäjän luottamustoimet",
+   "huom": "mätisman",
+   "asut": [
+    "arviomies",
+    "mäthesman"
+   ]
+  },
+  {
+   "hakumuoto": "renki",
+   "ryhma": "Maaseudun väestöryhmät ja palkolliset",
+   "asut": [
+    "renki",
+    "dreng",
+    "een lööss drengh",
+    "drengh",
+    "renkipoika",
+    "een löössdrengh",
+    "löösdrengh",
+    "dräng",
+    "een gifft dreng och löösdrifwa",
+    "clöfwersköldin renki",
+    "renki, 23-vuotias",
+    "lego karl",
+    "ollut renkinä heinrich böissma",
+    "renki, karannut ja varastanut",
+    "een lijfländsk dreng lorentz w",
+    "itsellinen, renki",
+    "irtolainen, renki",
+    "renkinä ym.",
+    "renki, pestattu sotamies",
+    "deres legokarl",
+    "sin för detta legokarl och sol",
+    "karannut renki",
+    "karannut palkollinen",
+    "tallirenki",
+    "renkinä ollut tohmajärvellä",
+    "nuori renki"
+   ]
+  },
+  {
+   "hakumuoto": "itsellinen",
+   "ryhma": "Maaseudun väestöryhmät ja palkolliset",
+   "asut": [
+    "itsellinen",
+    "inhyses man",
+    "inhysesman",
+    "inhysesmannen erich målares hu",
+    "een inhyses kona wipu annj",
+    "itsellinen, myöhemmin talollin",
+    "itsellinen, renki",
+    "inhyses",
+    "hoisman",
+    "inhyses män",
+    "itsellinen, entinen sotamies",
+    "höisman",
+    "en bobuls eller huussmans ...",
+    "torppare och inhysesmannen",
+    "innhyses man",
+    "een inhyses man"
+   ]
+  },
+  {
+   "hakumuoto": "irtolainen",
+   "ryhma": "Maaseudun väestöryhmät ja palkolliset",
+   "asut": [
+    "irtolainen",
+    "löösskarl",
+    "lööskarl",
+    "lösker karl",
+    "een lösker karl",
+    "een lööss karl",
+    "een löösskarl",
+    "löössdrifware",
+    "desse löössdrifware makaria oc",
+    "een lösker man",
+    "een löskerman",
+    "een gifft dreng och löösdrifwa",
+    "löössdrif.e",
+    "landstrykaren",
+    "een lösker karl och ingastädes",
+    "lööskerkarl",
+    "een lööss karl sepän heickj",
+    "een lösskerman",
+    "bobelen och landtlöparen",
+    "löösdrifware .. een förrymbd s",
+    "löösdrifwaren",
+    "landlöpare",
+    "een löössdrifware och gammal g",
+    "een löössdrifware eller tiggia",
+    "irtolainen, renki",
+    "een löössdrifware",
+    "med een löös karl och gammal k",
+    "löskerman",
+    "löös karl",
+    "löössdrifwaren",
+    "een löösskarl ... matz wauchko",
+    "eem gammal lösker karl moth si",
+    "een löösdrifware",
+    "löösdrifware",
+    "een landhstrykare"
+   ]
+  },
+  {
+   "hakumuoto": "populi",
+   "ryhma": "Maaseudun väestöryhmät ja palkolliset",
+   "asut": [
+    "populi",
+    "bobul",
+    "bobol",
+    "populi, harjoittanut maakauppa",
+    "een torpare el.r bobol anders",
+    "populi ja suutari",
+    "populi eli torppari, uudisasuk",
+    "populi eli torppari",
+    "bobelen och landtlöparen",
+    "populi, leski",
+    "populin talo autiona - pyydetä",
+    "populi ?",
+    "en bobuls eller huussmans ..."
+   ]
+  },
+  {
+   "hakumuoto": "irtolaisnainen",
+   "ryhma": "Maaseudun väestöryhmät ja palkolliset",
+   "huom": "löskona",
+   "asut": [
+    "lööskona",
+    "löösskona",
+    "een löösskona",
+    "een löössqwinna",
+    "löössqwinna",
+    "een lööss kona",
+    "lösa konan",
+    "lööss kona",
+    "lösakonan",
+    "een löösskona liper ellj",
+    "löösqwinna",
+    "irtolaisnainen",
+    "löösskona och bråttfälling",
+    "een lööskona",
+    "löös kona"
+   ]
+  },
+  {
+   "hakumuoto": "piika",
+   "ryhma": "Maaseudun väestöryhmät ja palkolliset",
+   "asut": [
+    "piika",
+    "piga",
+    "sokea piika",
+    "ollut piikana hovileirissä",
+    "piiga",
+    "pijga"
+   ]
+  },
+  {
+   "hakumuoto": "paimen",
+   "ryhma": "Maaseudun väestöryhmät ja palkolliset",
+   "asut": [
+    "paimen",
+    "paimen, itsellisen poika",
+    "fääpoicken henrich lödjöinen h",
+    "fääpoicke",
+    "wallheerde",
+    "fääherde",
+    "paimen, ortodoksi",
+    "paimentyttö"
+   ]
+  },
+  {
+   "hakumuoto": "torppari",
+   "ryhma": "Maaseudun väestöryhmät ja palkolliset",
+   "asut": [
+    "torppari",
+    "een torpare el.r bobol anders",
+    "populi eli torppari, uudisasuk",
+    "populi eli torppari",
+    "torppare och inhysesmannen"
+   ]
+  },
+  {
+   "hakumuoto": "palvelija",
+   "ryhma": "Maaseudun väestöryhmät ja palkolliset",
+   "asut": [
+    "tienare",
+    "tienere",
+    "hovilein palvelija",
+    "palvelija",
+    "hoppenstångin palvelija",
+    "stadztienare",
+    "fredrich wilhelm ladus tienare",
+    "hovileirin palvelija"
+   ]
+  },
+  {
+   "hakumuoto": "lampuoti",
+   "ryhma": "Maaseudun väestöryhmät ja palkolliset",
+   "asut": [
+    "lampuoti",
+    "landbonde",
+    "rodiwan labanoffin lampuoti"
+   ]
+  },
+  {
+   "hakumuoto": "kerjäläinen",
+   "ryhma": "Maaseudun väestöryhmät ja palkolliset",
+   "asut": [
+    "kerjäläinen",
+    "sokea kerjäläinen",
+    "kerjäläispoika",
+    "tiggare",
+    "kerjäläinen, vanha mies"
+   ]
+  },
+  {
+   "hakumuoto": "talonpoika",
+   "ryhma": "Maaseudun väestöryhmät ja palkolliset",
+   "huom": "bonde",
+   "asut": [
+    "een behållen bonde",
+    "bonden",
+    "een rysk bonde från ryssland",
+    "ortodoksinen talonpoika",
+    "een rysk bonde",
+    "dragon bonde",
+    "karannut talonpoika",
+    "een bonde och smedz son af mul"
+   ]
+  },
+  {
+   "hakumuoto": "mieromies",
+   "ryhma": "Maaseudun väestöryhmät ja palkolliset",
+   "asut": [
+    "mieromies",
+    "kurkijoen mieromies",
+    "mieromiehenä tukholmassa"
+   ]
+  },
+  {
+   "hakumuoto": "päiväläinen",
+   "ryhma": "Maaseudun väestöryhmät ja palkolliset",
+   "asut": [
+    "päiväläinen",
+    "päiväläisenä"
+   ]
+  },
+  {
+   "hakumuoto": "ratsutilallinen",
+   "ryhma": "Maaseudun väestöryhmät ja palkolliset",
+   "huom": "ryttarbonde",
+   "asut": [
+    "ryttare bonden lars rypä i eur",
+    "ryttare bonde",
+    "ryttarbonde"
+   ]
+  },
+  {
+   "hakumuoto": "postitalonpoika",
+   "ryhma": "Maaseudun väestöryhmät ja palkolliset",
+   "asut": [
+    "postitalonpoika"
+   ]
+  },
+  {
+   "hakumuoto": "rälssitalonpoika",
+   "ryhma": "Maaseudun väestöryhmät ja palkolliset",
+   "asut": [
+    "frelsebonde",
+    "frellse bonde",
+    "rälssitalonpoika harjoittamass"
+   ]
+  },
+  {
+   "hakumuoto": "loinen",
+   "ryhma": "Maaseudun väestöryhmät ja palkolliset",
+   "asut": [
+    "loinen"
+   ]
+  },
+  {
+   "hakumuoto": "kruununtalonpoika",
+   "ryhma": "Maaseudun väestöryhmät ja palkolliset",
+   "asut": [
+    "kruununtilallinen",
+    "cronobonde"
+   ]
+  },
+  {
+   "hakumuoto": "seppä",
+   "ryhma": "Käsityöläiset ja muut ammatit",
+   "asut": [
+    "smed",
+    "seppä",
+    "smedh"
+   ]
+  },
+  {
+   "hakumuoto": "kankuri",
+   "ryhma": "Käsityöläiset ja muut ammatit",
+   "asut": [
+    "lijnwäfware",
+    "lijnwäfware, brofougde",
+    "kankuri",
+    "lijnwäfwaren",
+    "linwäfware"
+   ]
+  },
+  {
+   "hakumuoto": "kalastaja",
+   "ryhma": "Käsityöläiset ja muut ammatit",
+   "asut": [
+    "fiskiare",
+    "kalastaja"
+   ]
+  },
+  {
+   "hakumuoto": "räätäli",
+   "ryhma": "Käsityöläiset ja muut ammatit",
+   "asut": [
+    "skredere",
+    "skredere ?",
+    "räätäli",
+    "räätäli jutun sisällöstä pääte"
+   ]
+  },
+  {
+   "hakumuoto": "mylläri",
+   "ryhma": "Käsityöläiset ja muut ammatit",
+   "asut": [
+    "mölnare",
+    "mylläri",
+    "mylläri ?"
+   ]
+  },
+  {
+   "hakumuoto": "ajuri",
+   "ryhma": "Käsityöläiset ja muut ammatit",
+   "huom": "forman; suomennos epävarma",
+   "asut": [
+    "fohrman",
+    "een fohrman i kexholm",
+    "fohrmannen"
+   ]
+  },
+  {
+   "hakumuoto": "krouvari",
+   "ryhma": "Käsityöläiset ja muut ammatit",
+   "asut": [
+    "krouvari",
+    "krögaren",
+    "entinen krouvari",
+    "krögare"
+   ]
+  },
+  {
+   "hakumuoto": "kuohitsija",
+   "ryhma": "Käsityöläiset ja muut ammatit",
+   "asut": [
+    "oriiden kuohitsija",
+    "oriin kuohitsija",
+    "hevosen kuohitsija",
+    "een hästsnöpare",
+    "hästsnöparen"
+   ]
+  },
+  {
+   "hakumuoto": "kengitysseppä",
+   "ryhma": "Käsityöläiset ja muut ammatit",
+   "asut": [
+    "hofslagare",
+    "hevosenkengittäjä"
+   ]
+  },
+  {
+   "hakumuoto": "saippuanvalmistaja",
+   "ryhma": "Käsityöläiset ja muut ammatit",
+   "asut": [
+    "saippuan valmistaja"
+   ]
+  },
+  {
+   "hakumuoto": "suutari",
+   "ryhma": "Käsityöläiset ja muut ammatit",
+   "asut": [
+    "skomakare",
+    "populi ja suutari"
+   ]
+  },
+  {
+   "hakumuoto": "rakennusmestari",
+   "ryhma": "Käsityöläiset ja muut ammatit",
+   "asut": [
+    "byggmestare",
+    "bygmestare",
+    "kyrckio byggmestare"
+   ]
+  },
+  {
+   "hakumuoto": "soittaja",
+   "ryhma": "Käsityöläiset ja muut ammatit",
+   "asut": [
+    "musicant",
+    "venäläinen pelimanni",
+    "trompeter eller hertelj"
+   ]
+  },
+  {
+   "hakumuoto": "hevoslääkäri",
+   "ryhma": "Käsityöläiset ja muut ammatit",
+   "asut": [
+    "hest läckiaren",
+    "hästläkiare",
+    "häst läkiare"
+   ]
+  },
+  {
+   "hakumuoto": "messinginvalaja",
+   "ryhma": "Käsityöläiset ja muut ammatit",
+   "asut": [
+    "messingzgjutare"
+   ]
+  },
+  {
+   "hakumuoto": "oluenpanija",
+   "ryhma": "Käsityöläiset ja muut ammatit",
+   "asut": [
+    "bryggiare",
+    "bryggaren såldaten johan metin"
+   ]
+  },
+  {
+   "hakumuoto": "lasimestari",
+   "ryhma": "Käsityöläiset ja muut ammatit",
+   "asut": [
+    "glasmestare",
+    "glassmestare"
+   ]
+  },
+  {
+   "hakumuoto": "teurastaja",
+   "ryhma": "Käsityöläiset ja muut ammatit",
+   "asut": [
+    "slachtare"
+   ]
+  },
+  {
+   "hakumuoto": "satulaseppä",
+   "ryhma": "Käsityöläiset ja muut ammatit",
+   "asut": [
+    "satulamaakari"
+   ]
+  },
+  {
+   "hakumuoto": "savenvalaja",
+   "ryhma": "Käsityöläiset ja muut ammatit",
+   "asut": [
+    "krukmakare"
+   ]
+  },
+  {
+   "hakumuoto": "maalari",
+   "ryhma": "Käsityöläiset ja muut ammatit",
+   "asut": [
+    "målare"
+   ]
+  },
+  {
+   "hakumuoto": "puuseppä",
+   "ryhma": "Käsityöläiset ja muut ammatit",
+   "asut": [
+    "snickare"
+   ]
+  },
+  {
+   "hakumuoto": "välskäri",
+   "ryhma": "Käsityöläiset ja muut ammatit",
+   "asut": [
+    "fältskaren"
+   ]
+  },
+  {
+   "hakumuoto": "vainaja",
+   "ryhma": "Perheasema ja muut merkinnät",
+   "asut": [
+    "sahlig",
+    "vainaja",
+    "kyrckioheerde, sahl.",
+    "kyrckioheerde, salig",
+    "salig",
+    "sahl. kyrckioheerde",
+    "lagläsare, salig",
+    "wachtmestare, salig",
+    "maaherra, salig",
+    "sahl.",
+    "salig amptman",
+    "arrendator, sahl.",
+    "kyrckoheerde, salig",
+    "lainlukija, vainaja",
+    "pastor, salig",
+    "hoppman sahl.",
+    "sal. kyrckioheerde",
+    "sal. generalen..commissarien",
+    "kyrkoherde salig",
+    "ratsumies, vainaja",
+    "general gouverneur, salig",
+    "salig befallningzman",
+    "maaherra, edesmennyt",
+    "hopman, sal.",
+    "wachtmestarens sahl. sigfred j",
+    "sotamies, vainaja",
+    "arrendator, salig",
+    "amptman, sal.",
+    "sahl kyrkieherde",
+    "kyrkioherde, salig"
+   ]
+  },
+  {
+   "hakumuoto": "leski",
+   "ryhma": "Perheasema ja muut merkinnät",
+   "asut": [
+    "leski",
+    "enckia",
+    "populi, leski",
+    "een löös enckia",
+    "leskimies, 78 vuotias"
+   ]
+  },
+  {
+   "hakumuoto": "vaimo",
+   "ryhma": "Perheasema ja muut merkinnät",
+   "asut": [
+    "hustru",
+    "sigfred ollssons hustro",
+    "förrijdarens hustru",
+    "laukaises hustru",
+    "blanckenhagens hustru",
+    "petter mackoinens hustru"
+   ]
+  },
+  {
+   "hakumuoto": "varas",
+   "ryhma": "Perheasema ja muut merkinnät",
+   "asut": [
+    "varas",
+    "tiuf"
+   ]
+  },
+  {
+   "hakumuoto": "kruununvoudin sijainen",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "kruununvouti",
+    "sijainen"
+   ],
+   "asut": [
+    "cronones befahlningzmans subst",
+    "uthj cronones befahlningzmans",
+    "cronones befalningzmans substi",
+    "crononesbefahlningzmans substi",
+    "cronones befallningzman substi"
+   ]
+  },
+  {
+   "hakumuoto": "kirkkoherran poika",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "kirkkoherra",
+    "poika"
+   ],
+   "asut": [
+    "kyrckioheerdens son",
+    "kyrckieheerdens son",
+    "förre kyrckioheerdens son",
+    "kyrckioheerdens egen son",
+    "kyrkioheerdens son",
+    "kyrckioheerde simons son",
+    "pastoris son",
+    "förre pastoris son",
+    "kyrckioherdens son",
+    "entisen kirkkoherran poika, ta"
+   ]
+  },
+  {
+   "hakumuoto": "hovin renki",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "renki"
+   ],
+   "asut": [
+    "hofzdrengen",
+    "hovin renki",
+    "hovzdrengen"
+   ]
+  },
+  {
+   "hakumuoto": "ortodoksipapin poika",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "ortodoksipappi",
+    "poika"
+   ],
+   "asut": [
+    "ryske prästens son",
+    "ryske prästens äldre son",
+    "ryske prästens yngre son"
+   ]
+  },
+  {
+   "hakumuoto": "piispan amtmanni",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "piispa",
+    "amtmanni"
+   ],
+   "asut": [
+    "biskopz amptman",
+    "biskops amtman",
+    "biskopsamptman"
+   ]
+  },
+  {
+   "hakumuoto": "papin poika",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "pappi",
+    "poika"
+   ],
+   "asut": [
+    "prästeson",
+    "prästesonen",
+    "prästeson i libelitz",
+    "prästens son"
+   ]
+  },
+  {
+   "hakumuoto": "kirkkoherran renki",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "kirkkoherra",
+    "renki"
+   ],
+   "asut": [
+    "kirkkoherran renki",
+    "kyrckioheerdens dreng",
+    "kyrckioherdens dräng"
+   ]
+  },
+  {
+   "hakumuoto": "porvarin palvelija",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "porvari",
+    "palvelija"
+   ],
+   "asut": [
+    "porvarin palvelija"
+   ]
+  },
+  {
+   "hakumuoto": "pappilan torppari",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "torppari"
+   ],
+   "asut": [
+    "pappilan torppari",
+    "prestebohls torppare"
+   ]
+  },
+  {
+   "hakumuoto": "ortodoksipapin leski",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "ortodoksipappi",
+    "leski"
+   ],
+   "asut": [
+    "ortodoksisen papin leski",
+    "entisen ortodoksisen papin les"
+   ]
+  },
+  {
+   "hakumuoto": "voudin sijainen",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "vouti",
+    "sijainen"
+   ],
+   "asut": [
+    "befalningzmans substitut",
+    "fendrich, befahlningzmans subs",
+    "befallningzmans substitut"
+   ]
+  },
+  {
+   "hakumuoto": "kirkkoherran leski",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "kirkkoherra",
+    "leski"
+   ],
+   "asut": [
+    "kyrckoheerdens enckia",
+    "kyrkoherdens änka",
+    "pastoris enckia"
+   ]
+  },
+  {
+   "hakumuoto": "starostan vaimo",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "starosta",
+    "vaimo"
+   ],
+   "asut": [
+    "starostens hustru"
+   ]
+  },
+  {
+   "hakumuoto": "tiakan vaimo",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "tiakka",
+    "vaimo"
+   ],
+   "asut": [
+    "tiakan vaimo"
+   ]
+  },
+  {
+   "hakumuoto": "kauppiaan palvelija",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "kauppias",
+    "palvelija"
+   ],
+   "asut": [
+    "handelsmans tienare och uthski"
+   ]
+  },
+  {
+   "hakumuoto": "luutnantin renki",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "luutnantti",
+    "renki"
+   ],
+   "asut": [
+    "luutnantin renki"
+   ]
+  },
+  {
+   "hakumuoto": "populin vaimo",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "populi",
+    "vaimo"
+   ],
+   "asut": [
+    "populin vaimo"
+   ]
+  },
+  {
+   "hakumuoto": "lukkarin leski",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "lukkari",
+    "leski"
+   ],
+   "asut": [
+    "lukkarin leski"
+   ]
+  },
+  {
+   "hakumuoto": "varkaan vaimo",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "varas",
+    "vaimo"
+   ],
+   "asut": [
+    "tiufwens påel holoppas hustro"
+   ]
+  },
+  {
+   "hakumuoto": "pappilan renki",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "renki"
+   ],
+   "asut": [
+    "renkinä ollut pappilassa",
+    "pappilan renki"
+   ]
+  },
+  {
+   "hakumuoto": "papin renki",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "pappi",
+    "renki"
+   ],
+   "asut": [
+    "ollut papin luona renkinä",
+    "prestens drengh"
+   ]
+  },
+  {
+   "hakumuoto": "kappalaisen vaimo",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "kappalainen",
+    "vaimo"
+   ],
+   "asut": [
+    "capplans hustro",
+    "capplan her jacobs hustro"
+   ]
+  },
+  {
+   "hakumuoto": "arrendaattorin palvelija",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "arrendaattori",
+    "veronvuokraaja",
+    "palvelija"
+   ],
+   "asut": [
+    "arrendatorens tienere",
+    "arrendator ruutens tienare"
+   ]
+  },
+  {
+   "hakumuoto": "inspehtorin kirjuri",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "inspehtori",
+    "kirjuri"
+   ],
+   "asut": [
+    "inspectorens skrifware"
+   ]
+  },
+  {
+   "hakumuoto": "rengin vaimo",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "renki",
+    "vaimo"
+   ],
+   "asut": [
+    "rengin vaimo"
+   ]
+  },
+  {
+   "hakumuoto": "itsellisen poika",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "itsellinen",
+    "poika"
+   ],
+   "asut": [
+    "paimen, itsellisen poika"
+   ]
+  },
+  {
+   "hakumuoto": "papin leski",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "pappi",
+    "leski"
+   ],
+   "asut": [
+    "prästenka"
+   ]
+  },
+  {
+   "hakumuoto": "everstin palvelija",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "eversti",
+    "palvelija"
+   ],
+   "asut": [
+    "öfwerstens tienare"
+   ]
+  },
+  {
+   "hakumuoto": "kihlakunnantuomarin renki",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "kihlakunnantuomari",
+    "renki"
+   ],
+   "asut": [
+    "kihlakunnantuomarin renki"
+   ]
+  },
+  {
+   "hakumuoto": "kymmenniekan vaimo",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "kymmenniekka",
+    "vaimo"
+   ],
+   "asut": [
+    "kymmenniekens hustro elin chri"
+   ]
+  },
+  {
+   "hakumuoto": "papin päiväläinen",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "pappi",
+    "päiväläinen"
+   ],
+   "asut": [
+    "arbetzkarl hoos presten"
+   ]
+  },
+  {
+   "hakumuoto": "populin leski",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "populi",
+    "leski"
+   ],
+   "asut": [
+    "populin leski"
+   ]
+  },
+  {
+   "hakumuoto": "lukkarin vaimo",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "lukkari",
+    "vaimo"
+   ],
+   "asut": [
+    "lukkarin vaimo"
+   ]
+  },
+  {
+   "hakumuoto": "rovastin lampuoti",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "rovasti",
+    "lampuoti"
+   ],
+   "asut": [
+    "probst landbonde i unnukåski"
+   ]
+  },
+  {
+   "hakumuoto": "everstin lähetti",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "eversti",
+    "lähetti"
+   ],
+   "asut": [
+    "öfwerstens utskickade"
+   ]
+  },
+  {
+   "hakumuoto": "kapteenin renki",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "kapteeni",
+    "renki"
+   ],
+   "asut": [
+    "kapteenin renki"
+   ]
+  },
+  {
+   "hakumuoto": "porvarin renki",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "porvari",
+    "renki"
+   ],
+   "asut": [
+    "porvarin entinen renki"
+   ]
+  },
+  {
+   "hakumuoto": "itsellisen vaimo",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "itsellinen",
+    "vaimo"
+   ],
+   "asut": [
+    "itsellisen vaimo"
+   ]
+  },
+  {
+   "hakumuoto": "lukkarin veli",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "lukkari",
+    "veli"
+   ],
+   "asut": [
+    "lukkarin veli pyhäjärveltä"
+   ]
+  },
+  {
+   "hakumuoto": "krouvarin poika",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "krouvari",
+    "poika"
+   ],
+   "asut": [
+    "krögarens son"
+   ]
+  },
+  {
+   "hakumuoto": "ratsumiehen leski",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "ratsumies",
+    "leski"
+   ],
+   "asut": [
+    "een ryttare enckia från kexhol"
+   ]
+  },
+  {
+   "hakumuoto": "lainlukijan poika",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "lainlukija",
+    "poika"
+   ],
+   "asut": [
+    "lainlukija herman bööken poika"
+   ]
+  },
+  {
+   "hakumuoto": "sepän veli",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "seppä",
+    "veli"
+   ],
+   "asut": [
+    "sepän veli"
+   ]
+  },
+  {
+   "hakumuoto": "krouvarin vaimo",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "krouvari",
+    "vaimo"
+   ],
+   "asut": [
+    "krouvarin vaimo"
+   ]
+  },
+  {
+   "hakumuoto": "piiskurin tytär",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "piiskuri",
+    "tytär"
+   ],
+   "asut": [
+    "piiskurin tytär"
+   ]
+  },
+  {
+   "hakumuoto": "voudin palvelija",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "vouti",
+    "palvelija"
+   ],
+   "asut": [
+    "foudhe tienaren"
+   ]
+  },
+  {
+   "hakumuoto": "kappalaisen renki",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "kappalainen",
+    "renki"
+   ],
+   "asut": [
+    "capplans h: christers legokarl"
+   ]
+  },
+  {
+   "hakumuoto": "piiskurin vaimo",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "piiskuri",
+    "vaimo"
+   ],
+   "asut": [
+    "piiskurin vaimo"
+   ]
+  },
+  {
+   "hakumuoto": "hopmannin lähetti",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "hopmanni",
+    "lähetti"
+   ],
+   "asut": [
+    "hoppmannens uthskickade"
+   ]
+  },
+  {
+   "hakumuoto": "suutarin poika",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "suutari",
+    "poika"
+   ],
+   "asut": [
+    "suutarin poika"
+   ]
+  },
+  {
+   "hakumuoto": "nimismiehen torppari",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "nimismies",
+    "torppari"
+   ],
+   "asut": [
+    "nimismiehen torppari"
+   ]
+  },
+  {
+   "hakumuoto": "upseerin palvelija",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "upseeri",
+    "palvelija"
+   ],
+   "asut": [
+    "upseerin palvelija"
+   ]
+  },
+  {
+   "hakumuoto": "vapaaherran veronkantaja",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "vapaaherra",
+    "veronkantaja"
+   ],
+   "asut": [
+    "baron cronstiernas opbördzman"
+   ]
+  },
+  {
+   "hakumuoto": "sotamiehen leski",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "sotamies",
+    "leski"
+   ],
+   "asut": [
+    "sotamiehen leski"
+   ]
+  },
+  {
+   "hakumuoto": "voudin kirjuri",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "vouti",
+    "kirjuri"
+   ],
+   "asut": [
+    "befahlningzmans skrifware"
+   ]
+  },
+  {
+   "hakumuoto": "sepän poika",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "seppä",
+    "poika"
+   ],
+   "asut": [
+    "een bonde och smedz son af mul"
+   ]
+  },
+  {
+   "hakumuoto": "kapteenin kirjuri",
+   "ryhma": "Sukulaiset ja palvelijat",
+   "hakusanat": [
+    "kapteeni",
+    "kirjuri"
+   ],
+   "asut": [
+    "captens skrifware"
+   ]
+  }
+ ]
+}

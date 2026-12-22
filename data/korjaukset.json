@@ -1,21 +1,21 @@
 {
- "kuvaus": "Käsin tehdyt korjaukset kortiston tietoihin. scripts/build_data.py lukee tämän tiedoston. viitteet: korjattu viite, kun lähteen viite on virheellinen (ylimääräistä tekstiä tai merkkejä); vertailussa välilyönneillä ja kirjainkoolla ei ole merkitystä, ja sovelluksessa näytetään korjattu viite. lehdet: jutun oikea lehti, kun kortin lehtinumerossa on kirjoitusvirhe (näytettävä viite pysyy alkuperäisenä; korjattua lehteä käytetään juttujen järjestämiseen ja kuvan arviointiin). asiasanat: asiasanakentän merkintä, jossa on muiden kenttien tekstiä; tilalle tulevat luetellut asiasanat, ja henkilöt ja paikat siirretään jutun omiin tietoihin (talonpojat: sukunimi, etunimi, kotipaikka; saatylaiset: nimi; paikat: nimi, tyyppi). paivaykset: käräjien päiväys niteen otsikon mukaan, kun kortiston päiväys on väärä; avain on nide/käräjien alkulehti.",
+ "kuvaus": "Käsin tehdyt korjaukset kortiston tietoihin. scripts/build_data.py lukee tämän tiedoston. viitteet: korjattu viite, kun lähteen viite on virheellinen (ylimääräistä tekstiä tai merkkejä); vertailussa välilyönneillä ja kirjainkoolla ei ole merkitystä, ja sovelluksessa näytetään korjattu viite. lehdet: jutun oikea lehti, kun kortin lehtinumerossa on kirjoitusvirhe (näytettävä viite pysyy alkuperäisenä; korjattua lehteä käytetään juttujen järjestämiseen ja kuvan arviointiin). asiasanat: asiasanakentän merkintä, jossa on muiden kenttien tekstiä; tilalle tulevat luetellut asiasanat, ja henkilöt ja paikat siirretään jutun omiin tietoihin (talonpojat: sukunimi, etunimi, kotipaikka; saatylaiset: nimi; paikat: nimi, tyyppi). paivaykset: käräjien päiväys niteen otsikon mukaan, kun kortiston päiväys on väärä; avain on nide/käräjien alkulehti. saatylaiskortit: säätyläiskortit (tth_versio2.csv), joiden tekstissä on alkuperäisen tietokannan kenttätunnuksia (B* arvo, E* etunimi, I* isännimi, C* kotipaikka, A* asiasana, SL* talonpojan sukunimi); avain on kortin nimi- ja kuvauskentät merkillä | erotettuina, ja arvona on kortin tulkinta: nimi, arvo ja kotipaikka sekä mahdolliset samalle kortille joutuneet asiasanat ja talonpojat (sukunimi, etunimi, kotipaikka). pitajat: käräjät (nide/alkulehti), joiden pitäjäluettelon viimeinen nimi on kortistossa katkennut pois tai tunnistamattomaksi; puuttuva pitäjä (lisaa) on luettu niteen otsikosta (tapa otsikko) tai päätelty (tapa päätelty), kortissa on kortiston katkennut merkintä, ja sovellus näyttää lisäyksen merkittynä. kentat: merkinnät, joissa tieto on kortistossa väärässä kentässä ja toinen kenttä on tyhjä; kotipaikaksi luetellut tekstit ovat arvon tai ammatin kentässä ja siirretään kotipaikaksi, arvoksi luetellut ovat kotipaikan kentässä ja siirretään arvon kenttään. Vertailu tehdään tekstiin sellaisenaan (kirjainkoko merkitsee).",
  "viitteet": {
   "gg1/1072v/3HE*Simon  I*Matt": {
    "viite": "gg1/1072v/3",
    "peruste": "juttunumeron perässä on ylimääräistä tekstiä (hakusanat.csv, 7 riviä); lehdellä 1072 on juttu 2 ja lehdellä 1072v jutut 4 ja 5, eikä juttua 3 ole muualla"
   },
-  "gg1/1072v/3HE": {
+  "gg1/1072v/3HE*Simon  I*Matthia": {
    "viite": "gg1/1072v/3",
-   "peruste": "sama juttu tiedostossa tth.csv (1 rivi)"
+   "peruste": "sama juttu säätyläiskortissa (tth_versio2.csv, 1 kortti); viitteen perässä on koko ylimääräinen teksti"
   },
   "gg1/1182v/\"": {
    "viite": "gg1/1182v/2",
-   "peruste": "juttunumeron paikalla on lainausmerkki, joka on näppäimistöllä numeron 2 yläpuolella; lehdellä 1182v ovat A ja 1, ja seuraava juttu 3 on lehdellä 1183 (hakusanat.csv 12, ttsl.csv 15 ja tth.csv 10 riviä)"
+   "peruste": "juttunumeron paikalla on lainausmerkki, joka on näppäimistöllä numeron 2 yläpuolella; lehdellä 1182v ovat A ja 1, ja seuraava juttu 3 on lehdellä 1183 (hakusanat.csv 12, ttsl.csv 15 ja tth_versio2.csv 10 korttia)"
   },
   "gg1/899/v/35": {
    "viite": "gg1/899v/35",
-   "peruste": "verso-merkki on erotettu lehtinumerosta kauttaviivalla; seuraava juttu 36 on lehdellä 899v (hakusanat.csv 3, ttsl.csv 1 ja tth.csv 1 rivi)"
+   "peruste": "verso-merkki on erotettu lehtinumerosta kauttaviivalla; seuraava juttu 36 on lehdellä 899v (hakusanat.csv 3, ttsl.csv 1 ja tth_versio2.csv 1 kortti)"
   },
   "gg2/860//18": {
    "viite": "gg2/860/18",
@@ -268,5 +268,384 @@
    "aika": "1678.03.01-02",
    "peruste": "otsikko kuvalla 1074: Anno 1678, den 1 och 2 Martij … Tiurala Pogast. Kortistossa edellisten käräjien päiväys 1678.02.22-23."
   }
+ },
+ "pitajat": {
+  "ggII/129": {
+   "lisaa": [
+    "Pälkjärvi"
+   ],
+   "tapa": "otsikko",
+   "kortissa": "Tohmajärvi, Ilomantsi,",
+   "peruste": "otsikko kuvalla 139 (koneluku): Anno 1642 then 19 Januarij Bleff Lagha ting hållit … öffr Tochmo[järvi], [I]lamans och [Pelgis] Järvi; lautakuntaluettelon lopussa: Tochmo-Jär[wi], [I]lamans och Pelgifärwij. Kortiston merkinnästä kolmas nimi on katkennut pois."
+  },
+  "gg6/38v": {
+   "lisaa": [
+    "Salmi"
+   ],
+   "tapa": "otsikko",
+   "kortissa": "Sortavala, Suistamo, S",
+   "peruste": "otsikko kuvalla 44 (koneluku): Anno 1687 den 21. 22. 23. 25. 26 och 28 Februarij … allmogen af [S]ordewala, [S]uistama och Salmis sochn. Kortiston merkinnästä kolmannesta nimestä on jäljellä vain S."
+  },
+  "gg7/134v": {
+   "lisaa": [
+    "Salmi"
+   ],
+   "tapa": "otsikko",
+   "kortissa": "Sortavala, Suistamo, S",
+   "peruste": "otsikko kuvalla 139 (koneluku): Anno 1688 den 27. 28. 29. 30 och 31 Martij … allmogen af Sordewala, Suistama och Salmis sochnar."
+  },
+  "gg8/157v": {
+   "lisaa": [
+    "Salmi"
+   ],
+   "tapa": "otsikko",
+   "kortissa": "Sortavala, Suistamo, S",
+   "peruste": "otsikko kuvalla 163 (koneluku): … Octobris höltz ordinarie Häredz Sommar och Höst Tingh med Allmogen af Sordawala, suistama och Salmis sochnar."
+  },
+  "gg8/227v": {
+   "lisaa": [
+    "Jaakkima"
+   ],
+   "tapa": "päätelty",
+   "kortissa": "Joukio, Uukuniemi,",
+   "peruste": "ylimääräiset käräjät (kuva 233: Anno 1689 d. 26 27 och 28 Aprillis … Extraordinarie Häredz tingh på Kåtzelop håf); otsikko ei nimeä pitäjiä. Kortiston merkinnästä kolmas nimi on katkennut pois; kaikissa 27 muussa samoin alkavassa merkinnässä (Joukio, Uukuniemi, Jaa) kolmas pitäjä on Jaakkima."
+  },
+  "gg10/172": {
+   "lisaa": [
+    "Salmi"
+   ],
+   "tapa": "otsikko",
+   "kortissa": "Sortavala, Suistamo, S",
+   "peruste": "otsikko kuvalla 178 (koneluku): anno 1691 den 24, 25, 26, 28 och 30 septembris … Allmogen af Sordewela, S[ui]stama och Salmis Sochnar."
+  },
+  "gg10/236": {
+   "lisaa": [
+    "Salmi"
+   ],
+   "tapa": "otsikko",
+   "kortissa": "Sortavala, Suistamo, S",
+   "peruste": "otsikko kuvalla 242 (koneluku): A:o 1691 d. 24. 25 26. 28. 30 Septembris … Allmogen af Sor[de]walla, Suistama och Salmis Sochnar. Samojen käräjien toinen osa."
+  },
+  "gg12/42": {
+   "lisaa": [
+    "Salmi"
+   ],
+   "tapa": "otsikko",
+   "kortissa": "Sortavala, Suistamo, S",
+   "peruste": "otsikko kuvalla 46 (koneluku): Anno 1693 den 6. 7. 8. 9. 10. och 11. Martij … Allmogen af Sordewelle Suistama och Salms Sochnar."
+  },
+  "gg14/242": {
+   "lisaa": [
+    "Joukio"
+   ],
+   "tapa": "otsikko",
+   "kortissa": "Jaakkima, Uukuniemi, J",
+   "peruste": "otsikko kuvalla 245 (koneluku): A:o 1695 d 4. 5. 6. 7. 8 och 9. Novembris … Allmogen af Jak[i]mawara, [Ugoniemi] och Jougio Sochnar. Kortiston merkinnästä kolmannesta nimestä on jäljellä vain J."
+  },
+  "gg15/67v": {
+   "lisaa": [
+    "Suojärvi"
+   ],
+   "tapa": "otsikko",
+   "kortissa": "Pälkjärvi, Ilomantsi,",
+   "peruste": "otsikko kuvalla 74 (koneluku): A:o 1696 den 19. 20 21. 22 23 24 Octob. … allmogen Af Pälgijerfwi, Ilomans och Suoierfwi Sochner. Kortiston merkinnästä kolmas nimi on katkennut pois."
+  },
+  "gg16/254": {
+   "lisaa": [
+    "Suojärvi"
+   ],
+   "tapa": "otsikko",
+   "kortissa": "Pälkjärvi, Ilomantsi,",
+   "peruste": "otsikko kuvalla 260 (koneluku): Anno 1697 d 4. 5 6. 7. 8. 9 Octob. … allmogen af Pelgjerfwj, Ilomandt och Suojerfwi Sochnar. Kortiston merkinnästä kolmas nimi on katkennut pois."
+  },
+  "gg19/93": {
+   "lisaa": [
+    "Salmi"
+   ],
+   "tapa": "otsikko",
+   "kortissa": "Sortavala, Suistamo, S",
+   "peruste": "otsikko kuvalla 98 (koneluku): Anno 1700 d 21. 22. 23. Martij … allmogen och menige mann af S[or]davalla, S[uista]mo och Salmes Sochner; lautakunnassa af [S]ordavalla Sochn, af Suistamo S:, af Salmis Sochn."
+  },
+  "gg19/131": {
+   "lisaa": [
+    "Salmi"
+   ],
+   "tapa": "otsikko",
+   "kortissa": "Sortavala, Suistamo, S",
+   "peruste": "otsikko kuvalla 143 (koneluku): A.o 1700 d. 12. Decemb. … allmogen af [Sordavalla], Sjustamo och Salmis S:r; lautakunnassa af Sordavalla Sochn, af Salmis Sochn, af S[ui]stamo Sockn."
+  }
+ },
+ "saatylaiskortit": {
+  "Anders E*Håkonsson, | Inspector": {
+   "nimi": "Anders Håkonsson",
+   "arvo": "Inspector"
+  },
+  "Arnander E*Magnus, | gräntz inspector": {
+   "nimi": "Arnander, Magnus",
+   "arvo": "gräntz inspector"
+  },
+  "Christian E*Jacobsson, | Amptman": {
+   "nimi": "Christian Jacobsson",
+   "arvo": "Amptman"
+  },
+  "Clemet B*kyrckioheerde, |": {
+   "nimi": "Clemet",
+   "arvo": "kyrckioheerde"
+  },
+  "Simon B*Kyrckioheerde, | Jachimanwaara": {
+   "nimi": "Simon",
+   "arvo": "Kyrckioheerde",
+   "kotipaikka": "Jachimanwaara"
+  },
+  "Alhemius I*Matthias, |  | landz fiscal": {
+   "nimi": "Alhemius, Matthias",
+   "arvo": "landz fiscal"
+  },
+  "Chronstierna B*baron, |  |": {
+   "nimi": "Chronstierna",
+   "arvo": "baron"
+  },
+  "Clöfwenskiöld B*Commissarie, |  |": {
+   "nimi": "Clöfwenskiöld",
+   "arvo": "Commissarie"
+  },
+  "Clöfwerskiöldh, | Robert E*Erich, |": {
+   "nimi": "Clöfwerskiöldh, Robert Erich"
+  },
+  "Erich I*Michellsson, |  | bookhållare": {
+   "nimi": "Erich Michellsson",
+   "arvo": "bookhållare"
+  },
+  "Higraeus, | Georgi E*Erici, |": {
+   "nimi": "Higraeus, Georgi Erici"
+  },
+  "Lumbo I*Steppanoff, |  | kymmenniekka": {
+   "nimi": "Lumbo Steppanoff",
+   "arvo": "kymmenniekka"
+  },
+  "Mether, | Johan, | borgmestarenC*Sordawala": {
+   "nimi": "Mether, Johan",
+   "arvo": "borgmestaren",
+   "kotipaikka": "Sordawala"
+  },
+  "Reijer, | A*rendt, | fendrich": {
+   "nimi": "Reijer, Arendt",
+   "arvo": "fendrich"
+  },
+  "Roiwanen, | Lars, | klockareA*LESKEN OLOT": {
+   "nimi": "Roiwanen, Lars",
+   "arvo": "klockare",
+   "asiasanat": [
+    "LESKEN OLOT"
+   ]
+  },
+  "Rosenfält B*commissarie, |  |": {
+   "nimi": "Rosenfält",
+   "arvo": "commissarie"
+  },
+  "Rosenmöller B*Landz Secretera, |  | Narfwen": {
+   "nimi": "Rosenmöller",
+   "arvo": "Landz Secretera",
+   "kotipaikka": "Narfwen"
+  },
+  "Skog B*Capitein, |  |": {
+   "nimi": "Skog",
+   "arvo": "Capitein"
+  },
+  "Soldan, | HansA*HINNAT, |": {
+   "nimi": "Soldan, Hans",
+   "asiasanat": [
+    "HINNAT"
+   ]
+  },
+  "Grels B*Kyrckioheerde, |": {
+   "nimi": "Grels",
+   "arvo": "Kyrckioheerde"
+  },
+  "Grels B*kyrckioheerde, |": {
+   "nimi": "Grels",
+   "arvo": "kyrckioheerde"
+  },
+  "Hannukain E*Henrich, | porvari": {
+   "nimi": "Hannukain, Henrich",
+   "arvo": "porvari"
+  },
+  "Hindrich E*Bertelsson, | Klockare": {
+   "nimi": "Hindrich Bertelsson",
+   "arvo": "Klockare"
+  },
+  "Hindrick, | cappellanSL*Pirhoin E*Frantz": {
+   "nimi": "Hindrick",
+   "arvo": "cappellan",
+   "talonpojat": [
+    [
+     "Pirhoin",
+     "Frantz",
+     ""
+    ]
+   ]
+  },
+  "Taube B*rytmestare, |  |": {
+   "nimi": "Taube",
+   "arvo": "rytmestare"
+  },
+  "Taube B*rytmestaren, |  |": {
+   "nimi": "Taube",
+   "arvo": "rytmestaren"
+  },
+  "Taube B*ryttmestare, |  |": {
+   "nimi": "Taube",
+   "arvo": "ryttmestare"
+  },
+  "Taube B*öfwerste, |  |": {
+   "nimi": "Taube",
+   "arvo": "öfwerste"
+  },
+  "Täckling, | *Olof, | uthrijdare": {
+   "nimi": "Täckling, Olof",
+   "arvo": "uthrijdare"
+  },
+  "Yxkul B*baron, |  |": {
+   "nimi": "Yxkul",
+   "arvo": "baron"
+  },
+  "Örtken, | Simon, | liutenantA*POGOSTA": {
+   "nimi": "Örtken, Simon",
+   "arvo": "liutenant",
+   "asiasanat": [
+    "POGOSTA"
+   ]
+  },
+  "JOHAN B*CAPELLAN, |": {
+   "nimi": "JOHAN",
+   "arvo": "CAPELLAN"
+  },
+  "Johan B*Capellan, | Jachimawaara": {
+   "nimi": "Johan",
+   "arvo": "Capellan",
+   "kotipaikka": "Jachimawaara"
+  },
+  "Johan B*Capellan, |": {
+   "nimi": "Johan",
+   "arvo": "Capellan"
+  },
+  "Johan B*Capplan, |": {
+   "nimi": "Johan",
+   "arvo": "Capplan"
+  },
+  "Jören B*Capellan, | Kerimäkj": {
+   "nimi": "Jören",
+   "arvo": "Capellan",
+   "kotipaikka": "Kerimäkj"
+  },
+  "Jören B*Kyrckioheerde, |": {
+   "nimi": "Jören",
+   "arvo": "Kyrckioheerde"
+  },
+  "Kontto E*Hindrich Andersson, | Skrifware": {
+   "nimi": "Kontto, Hindrich Andersson",
+   "arvo": "Skrifware"
+  },
+  "Lars B*kyrckioheerde, |": {
+   "nimi": "Lars",
+   "arvo": "kyrckioheerde"
+  },
+  "Matz B*Kyrckioheerde, | PelgiJärfwi": {
+   "nimi": "Matz",
+   "arvo": "Kyrckioheerde",
+   "kotipaikka": "PelgiJärfwi"
+  },
+  "Matz B*Kyrckioheerde, |": {
+   "nimi": "Matz",
+   "arvo": "Kyrckioheerde"
+  },
+  "Michel B*Capellan, |": {
+   "nimi": "Michel",
+   "arvo": "Capellan"
+  },
+  "Mårthen B*Kyrckioheerde, |": {
+   "nimi": "Mårthen",
+   "arvo": "Kyrckioheerde"
+  },
+  "Mårthen B*Kyrckioheerde, | Hijtola": {
+   "nimi": "Mårthen",
+   "arvo": "Kyrckioheerde",
+   "kotipaikka": "Hijtola"
+  },
+  "Mårthen B*kyrckioheerde, |": {
+   "nimi": "Mårthen",
+   "arvo": "kyrckioheerde"
+  },
+  "Påål B*Capellan, |": {
+   "nimi": "Påål",
+   "arvo": "Capellan"
+  },
+  "Pölhöj E*Henrich, | regementz shrifware": {
+   "nimi": "Pölhöj, Henrich",
+   "arvo": "regementz shrifware"
+  }
+ },
+ "kentat": {
+  "peruste": "Kortistossa arvo tai ammatti ja kotipaikka ovat eri kentissä. Näissä merkinnöissä tieto on kirjattu väärään kenttään: arvon kentässä on pelkkä paikannimi tai kotipaikan kentässä pelkkä arvo, ammatti tai muu henkilön asemaa kuvaava merkintä, ja toinen kenttä on tyhjä. Teksti siirretään sellaisenaan oikeaan kenttään. Paikannimet on tunnistettu siitä, että sama nimi on muualla kortistossa kotipaikkana tai siinä on paikannimen tuntomerkki (by, socken, pågost, -järvi, -niemi); Magrä härffwi on tulkittu Mägräjärveksi. Arvot on tunnistettu siitä, että sama sana on muualla kortistossa arvon kentässä.",
+  "kotipaikaksi": [
+   "Elesiänwaraby",
+   "Hyyppölänniemj",
+   "Ihojärvi",
+   "Ilomanski Pågost?",
+   "Impilahti",
+   "Jerfwenpää",
+   "Kalkkisaari",
+   "Kerisyriä",
+   "Kexholm",
+   "Korpisaari",
+   "Kumboby",
+   "Kunnonniemi",
+   "Kutzunwara",
+   "Lammis by",
+   "Lehmonaho",
+   "Magrä härffwi",
+   "Migrilä",
+   "Mändyharju",
+   "Måhla socken",
+   "Pelgijerfwi",
+   "Pustis",
+   "Rijhijerwi",
+   "Räisälä",
+   "Sorola",
+   "Särkisyrjä",
+   "Terfwus",
+   "Tervu",
+   "Touna by",
+   "Wachwajärfwi",
+   "Wijborg"
+  ],
+  "arvoksi": [
+   "amptman",
+   "arrendator",
+   "cammar fiscal",
+   "capitein",
+   "corpral",
+   "cronones befahlningsman",
+   "Cronones befahlningzman",
+   "cronones befalningzman",
+   "hopman",
+   "inhysesman",
+   "Inhysesman",
+   "inspector",
+   "inspehtori",
+   "kirkkoherra",
+   "Kiteen lautamies",
+   "Kurkijoen mieromies",
+   "kymnek",
+   "landshöfding",
+   "lautamies",
+   "leutenampt",
+   "lukkari",
+   "ryttare",
+   "skrifware",
+   "sotamies",
+   "Tiufwens Påel Holoppas hustro",
+   "vainaja"
+  ]
  }
 }

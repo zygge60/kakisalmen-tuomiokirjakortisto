@@ -52,12 +52,35 @@ Kortiston aika-kenttä ei riitä käräjien erottamiseen: päiväys on joskus ko
 
 1. Niteen jutut käydään läpi lehtijärjestyksessä. Uudet käräjät alkavat A-merkinnästä. Jos A puuttuu, ne alkavat B-merkinnästä tai jutusta 1, kun numerointi alkaa alusta tai päiväys vaihtuu.
 2. Juttu, jonka päiväys poikkeaa ympäröivistä käräjistä eikä jatka niiden numerointia, liitetään päiväyksensä mukaisiin käräjiin: viereisiin, jos ne ovat enintään 3 lehden päässä, tai **jatko-osana**, jos numerointi jatkuu yli 10 lehden päässä (niteissä 1675–1683, 1685, 1690 ja 1692; 14 käräjää, 39 juttua). Muuten lehti ratkaisee ja juttu jää ympäröiviin käräjiin.
-3. Käräjien päiväys on A-merkinnän päiväys, ja jos A puuttuu, juttujen yleisin päiväys. Katkenneesta päiväyksestä käytetään pisintä muotoa. Pitäjät päätellään käräjien omista jutuista.
+3. Käräjien päiväys on A-merkinnän päiväys, ja jos A puuttuu, juttujen yleisin päiväys. Katkenneesta päiväyksestä käytetään pisintä muotoa. Pitäjät päätellään käräjien omista jutuista. Kolmellatoista käräjällä viimeinen pitäjä oli kortistossa katkennut pois; se on täydennetty niteen otsikosta (yhdessä tapauksessa päätelty) ja näytetään sovelluksessa merkittynä (`data/korjaukset.json`, osa `pitajat`).
 4. Jos samalla päiväyksellä ja samoilla pitäjillä on kauempana niteessä toinen A-merkintä (esim. vuoden 1691 *Criminalia Majora*), osat näytetään samojen käräjien osina (7 käräjää).
 
-Käsin tehdyt korjaukset ovat tiedostossa `data/korjaukset.json`: kuusi virheellistä viitettä (viisi juttua, esim. `gg1/1072v/3HE*Simon  I*Matt` → `gg1/1072v/3`), 22 asiasanakentän merkintää, joissa oli muiden kenttien tekstiä (esim. `EHTOOLLINENA*KATTILA`, `SL*Mauroinen E*Thomas`), kuuden kortin lehtinumero (kirjoitusvirhe, esim. `gg2/9433/17`, oikea lehti 943) ja viiden käräjän päiväys, joka on luettu niteen otsikosta. Esimerkiksi lehdeltä 71v alkavien Pälkjärven käräjien otsikossa on 14.–15.9.1674, mutta kortistossa edellisten käräjien 10.–11.9.1674. Lehtikorjauksissa näytettävä viite on kortiston alkuperäinen. Virheellisestä viitteestä näytetään korjattu muoto: alkuperäisellä viitteellä juttu olisi kahtena (`gg1/1072v/3`), väärissä käräjissä (`gg2/860/18`) tai ilman juttunumeroa.
+Käsin tehdyt korjaukset ovat tiedostossa `data/korjaukset.json`: kuusi virheellistä viitettä (viisi juttua, esim. `gg1/1072v/3HE*Simon  I*Matt` → `gg1/1072v/3`), 22 asiasanakentän merkintää, joissa oli muiden kenttien tekstiä (esim. `EHTOOLLINENA*KATTILA`, `SL*Mauroinen E*Thomas`), kuuden kortin lehtinumero (kirjoitusvirhe, esim. `gg2/9433/17`, oikea lehti 943) ja viiden käräjän päiväys, joka on luettu niteen otsikosta. Samassa tiedostossa ovat 47 säätyläiskortin tulkinnat: korttien tekstissä on alkuperäisen tietokannan kenttätunnuksia (esim. `Taube  B*öfwerste`). Esimerkiksi lehdeltä 71v alkavien Pälkjärven käräjien otsikossa on 14.–15.9.1674, mutta kortistossa edellisten käräjien 10.–11.9.1674. Lehtikorjauksissa näytettävä viite on kortiston alkuperäinen. Virheellisestä viitteestä näytetään korjattu muoto: alkuperäisellä viitteellä juttu olisi kahtena (`gg1/1072v/3`), väärissä käräjissä (`gg2/860/18`) tai ilman juttunumeroa.
 
 Rakennusskripti tulostaa tarkistettavat kohdat: kortit, joiden päiväys poikkeaa käräjistä, joihin ne lehtensä perusteella kuuluvat, ja käräjät, joilla ei ole A-merkintää.
+
+## Arvo, ammatti ja kotipaikka
+
+Säätyläiskortit luetaan aineiston versiosta 2 (`source/tth_versio2.csv`), jossa kortin kentät ovat erillään: nimi (yksi tai kaksi kenttää), kuvaus, käräjäkunta sekä aika ja viite. Talonpojat luetaan versiosta 4 (`source/ttsl.csv`); niiden kuvaus on sarakkeessa `kotipaikka`, ja se on sama molemmissa versioissa.
+
+Kuvauksessa on arvo tai ammatti ja kotipaikka yhtenä tekstinä. Rakennusskripti (funktio `split_desc`) erottaa ne näin:
+
+1. välilyönnillä alkava teksti on pelkkä kotipaikka,
+2. välilyöntiin päättyvä teksti on pelkkä arvo tai ammatti, vaikka siinä olisi pilkkuja,
+3. muu teksti on muotoa *arvo, kotipaikka*. Jako tehdään 30 merkin kohdalta, jos pilkku on heti sen jälkeen (arvokenttä on täynnä). Jos pilkkuja on useita, kotipaikaksi luetaan lopun isolla alkukirjaimella alkavat osat, ja muuten jako tehdään ensimmäisestä pilkusta.
+
+Kohdat 1 ja 2 seuraavat siitä, miten kaksi kenttää on yhdistetty julkaistuun aineistoon, ja ne pätevät jokaiseen täytettyyn kenttään (noin 26 000 merkintää). Kohdan 3 monipilkkuiset tapaukset (54 merkintää) ovat tulkintaa. Kortistossa tieto on 67 rivillä kirjattu väärään kenttään: arvon kentässä on pelkkä paikannimi (36 riviä, esim. *Räisälä*) tai kotipaikan kentässä pelkkä arvo tai ammatti (31 riviä, esim. *arrendator*). Nämä tekstit on lueteltu tiedostossa `data/korjaukset.json` (osa `kentat`), ja skripti siirtää ne oikeaan kenttään.
+
+### Sanasto ja haku
+
+Arvojen ja ammattien kirjoitusasuja ei muuteta, mutta niille on annettu suomenkielinen hakumuoto tiedostossa `data/sanasto.json` (214 hakumuotoa, 98,5 % maininnoista). Rakennusskripti liittää kuhunkin kirjoitusasuun sen hakumuodot kirjainkoosta välittämättä.
+
+Haku kentässä *Arvo tai ammatti* osuu merkintään, jos hakusana on osa
+
+1. merkinnän hakumuotoa tai hakumuodon hakusanaa (esim. *kirkkoherran poika*: hakusanat *kirkkoherra* ja *poika*; *arrendaattori*: hakusana *veronvuokraaja*) tai
+2. kortin alkuperäistä tekstiä.
+
+Vertailu ei välitä kirjainkoosta, ja jokerimerkit käyvät. Löytyneet merkinnät ryhmitellään luetteloksi: ryhmänä on hakumuoto, johon haku osui; jos haku osui vain tekstiin, ryhmänä ovat merkinnän omat hakumuodot, ja jos niitä ei ole, kortin teksti. Luettelosta pois rajattu ryhmä jätetään tuloksista, ellei merkintä kuulu myös johonkin mukana olevaan ryhmään. Luettelon määrät ovat mainintoja jutuissa, jotka täyttävät haun muut ehdot.
 
 ## Nimien vertailuavain
 

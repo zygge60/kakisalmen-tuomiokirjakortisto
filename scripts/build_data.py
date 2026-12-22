@@ -2,12 +2,18 @@
 """Rakentaa hakukoneen aineiston Käkisalmen tuomiokirjakortiston CSV-tiedostoista ja kirjoittaa sen ohjelman sisään.
 
 Lukee:
-  source/hakusanat.csv, source/ttsl.csv, source/tth.csv, source/ttp.csv
-      Kansallisarkiston avoin data (ISO-8859-1), ks. source/README.md
+  source/hakusanat.csv, source/ttsl.csv, source/ttp.csv
+      Kansallisarkiston avoin data, versio 4 (ISO-8859-1), ks. source/README.md
+  source/tth_versio2.csv
+      säätyläiskortit aineiston versiosta 2, jossa kortin kentät (nimi, arvo ja kotipaikka) ovat erillään
   data/calibration.json
       käräjien alkusivut ja sivutunnukset digitoiduissa niteissä
   data/korjaukset.json
-      lähteen virheellisten viitteiden ja asiasanojen, lehtinumerovirheiden ja väärien päiväysten korjaukset
+      lähteen virheellisten viitteiden ja asiasanojen, lehtinumerovirheiden ja väärien päiväysten korjaukset,
+      katkenneiden pitäjäluetteloiden täydennykset, kenttätunnuksia sisältävien säätyläiskorttien tulkinnat
+      ja väärään kenttään kirjattujen arvojen ja kotipaikkojen siirrot
+  data/sanasto.json
+      arvojen ja ammattien sanasto: suomenkielinen hakumuoto ja sen kirjoitusasut kortistossa
 
 Kirjoittaa:
   index.html
@@ -70,10 +76,42 @@ def clean(s):
     return re.sub(r"\s+", " ", (s or "").replace("\u00a0", " ")).strip()
 
 
+def split_desc(raw):
+    """Kortin kuvauskenttä -> (arvo tai ammatti, kotipaikka).
+
+    Alkuperäisessä tietokannassa arvo/ammatti (enintään 30 merkkiä) ja kotipaikka olivat eri kentissä.
+    Avoimessa datassa ne on yhdistetty yhdeksi tekstiksi: jos molemmat on täytetty, niiden välissä on pilkku
+    ja välilyönti; jos vain toinen, niiden välissä on pelkkä välilyönti. Siksi
+      - välilyönnillä alkava teksti on pelkkä kotipaikka (' Sordawala'),
+      - välilyöntiin päättyvä teksti on pelkkä arvo tai ammatti, vaikka siinä olisi pilkkuja ('itsellinen, renki '),
+      - muuten teksti on 'arvo, kotipaikka'.
+    Viimeisessä tapauksessa jako tehdään 30 merkin kohdalta, jos pilkku on heti sen jälkeen (arvokenttä on
+    täynnä). Jos pilkkuja on useita, kotipaikaksi luetaan lopun isolla alkukirjaimella alkavat osat
+    (renki, Kokaniemi, Sortavala -> renki | Kokaniemi, Sortavala); jos viimeinen osa ei ala isolla
+    kirjaimella, jako tehdään ensimmäisestä pilkusta."""
+    raw = (raw or "").replace("\u00a0", " ")
+    if not raw.strip():
+        return "", ""
+    if raw[0] == " ":
+        return "", clean(raw)
+    if raw[-1] == " " or ", " not in raw:
+        return clean(raw), ""
+    if len(raw) > 32 and raw[30:32] == ", ":
+        return clean(raw[:30]), clean(raw[32:])
+    seg = raw.split(", ")
+    k = len(seg)
+    while k > 1 and seg[k - 1][:1].isupper():
+        k -= 1
+    if k == len(seg):
+        k = 1
+    return clean(", ".join(seg[:k])), clean(", ".join(seg[k:]))
+
+
 def norm_viite(v):
-    """'gg1/785v/4' -> ('gg1', '785v', '4'); virheelliset -> None"""
+    """'gg1/785v/4' -> ('gg1', '785v', '4'); virheelliset -> None.
+    Jutun numero voi puuttua ('gg1/13' tai 'ggII/85/'): silloin kortti koskee lehteä eikä yksittäistä juttua."""
     v = clean(v).replace(" ", "")
-    m = re.match(r"^(gg(?:II|\d+))/([^/]+)(?:/(.+))?$", v, re.I)
+    m = re.match(r"^(gg(?:II|\d+))/([^/]+)(?:/(.*))?$", v, re.I)
     if not m:
         return None
     vol = "ggII" if m.group(1).lower() == "ggii" else m.group(1).lower()
@@ -122,6 +160,8 @@ def case_order(c):
 def tok_parishes(s):
     """Käräjäkunnan (usein katkaistu) nimi -> lista mahdollisista pitäjistä kullekin osalle."""
     s = re.sub(r"^(Käkisalmi|K|kisalmi|salmi)/", "", clean(s))
+    if s.upper() == "U":      # pelkkä U (K/U): kortilla ei ole käräjäkuntaa (lehteä koskeva merkintä), ei Uukuniemi
+        return []
     out = []
     for t in re.split(r"[,/]", s):
         t = t.strip()
@@ -159,7 +199,7 @@ def read_csv_text(path):
 def read_sources():
     H = list(csv.DictReader(io.StringIO(read_csv_text(SRC / "hakusanat.csv"))))
     S = list(csv.DictReader(io.StringIO(read_csv_text(SRC / "ttsl.csv")), delimiter=";"))
-    T = list(csv.DictReader(io.StringIO(read_csv_text(SRC / "tth.csv")), delimiter=";"))
+    T = read_cards(SRC / "tth_versio2.csv")
     P = []
     # ttp.csv:ssä jokainen rivi on lainausmerkeissä ja sisäiset lainausmerkit tuplattu
     for line in read_text(SRC / "ttp.csv").splitlines()[1:]:
@@ -170,6 +210,29 @@ def read_sources():
         if len(row) == 5:
             P.append(row)
     return H, S, T, P
+
+
+def read_cards(path):
+    """Aineiston version 2 korttitiedosto: yksi lainausmerkeissä oleva solu korttia kohden, kentät erotettu
+    tyhjällä rivillä. Säätyläiskortti: nimi (yksi tai kaksi kenttää), kuvaus (arvo ja kotipaikka),
+    '* käräjäkunta' sekä 'aika, viite'."""
+    cards = []
+    for row in list(csv.reader(io.StringIO(read_text(path), newline="")))[1:]:
+        if not row or not row[0].strip():
+            continue
+        f = re.split(r"[\r\n]{2,}", row[0])
+        if len(f) < 4 or not f[-2].lstrip().startswith("*"):
+            cards.append(dict(nimi=[row[0]], kuvaus="", karajakunta="", aika="", viite=""))
+            continue
+        m = re.match(r"^(.*?),?\s*(gg(?:II|\d+)\s*/.*)$", f[-1].strip(), re.I | re.S)
+        cards.append(dict(nimi=f[:-3], kuvaus=f[-3], karajakunta=f[-2].lstrip()[1:],
+                          aika=m.group(1) if m else f[-1], viite=m.group(2) if m else ""))
+    return cards
+
+
+def card_key(card):
+    """Kortin henkilökentät yhtenä merkkijonona (kentät erotettu merkillä |): korjausten avain."""
+    return " | ".join(clean(x) for x in card["nimi"] + [card["kuvaus"]]).strip()
 
 
 def viite_key(v):
@@ -195,12 +258,74 @@ def read_corrections():
     return viitteet, asiasanat, lehdet, k.get("paivaykset", {})
 
 
+def read_card_fixes():
+    """data/korjaukset.json, saatylaiskortit: säätyläiskortit, joiden tekstissä on tietokannan kenttätunnuksia
+    (B*, E*, I*, C*, A*, SL*). Avain on kortin henkilökentät (card_key), arvo {nimi, arvo, kotipaikka
+    [, asiasanat][, talonpojat]}."""
+    path = DATA / "korjaukset.json"
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8")).get("saatylaiskortit", {})
+
+
+def read_field_fixes():
+    """data/korjaukset.json, kentat: merkinnät, joissa tieto on kortistossa väärässä kentässä.
+    kotipaikaksi: arvon tai ammatin kentässä oleva paikannimi; arvoksi: kotipaikan kentässä oleva arvo tai ammatti.
+    Palauttaa (kotipaikaksi siirrettävät tekstit, arvoksi siirrettävät tekstit)."""
+    path = DATA / "korjaukset.json"
+    if not path.exists():
+        return set(), set()
+    k = json.loads(path.read_text(encoding="utf-8")).get("kentat", {})
+    return set(k.get("kotipaikaksi", [])), set(k.get("arvoksi", []))
+
+
+def read_glossary():
+    """data/sanasto.json: [{hakumuoto, hakusanat?, asut: [kirjoitusasut pienillä kirjaimilla]}].
+    Palauttaa (hakumuodot järjestyksessä [(hakumuoto, hakusanat)], {kirjoitusasu: [hakumuodon indeksi]})."""
+    path = DATA / "sanasto.json"
+    if not path.exists():
+        return [], {}
+    labels, forms = [], collections.defaultdict(list)
+    for e in json.loads(path.read_text(encoding="utf-8")).get("hakumuodot", []):
+        labels.append((e["hakumuoto"], e.get("hakusanat", [])))
+        for f in e["asut"]:
+            if len(labels) - 1 not in forms[f.lower()]:
+                forms[f.lower()].append(len(labels) - 1)
+    return labels, forms
+
+
+def read_parish_fixes():
+    """data/korjaukset.json, pitajat: {nide/alkulehti: {lisaa: [pitäjät], tapa: otsikko|päätelty, kortissa, peruste}}.
+    Käräjät, joiden pitäjäluettelon viimeinen nimi on kortistossa katkennut kokonaan tai tunnistamattomaksi."""
+    path = DATA / "korjaukset.json"
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8")).get("pitajat", {})
+
+
 # ---------------------------------------------------------------- jutut
-def collect_cases(H, S, T, P, viitteet, asiasanat, lehdet):
+def collect_cases(H, S, T, P, viitteet, asiasanat, lehdet, kortit=None, kentat=(frozenset(), frozenset())):
     cases = {}
     bad = collections.Counter()
     used = collections.Counter()               # montako riviä kukin viitekorjaus koski
     kw_used = collections.Counter()            # montako riviä kukin asiasanakorjaus koski
+    kortit = kortit or {}
+    card_used = collections.Counter()          # montako korttia kukin säätyläiskortin tulkinta koski
+    peasant = lambda x: (x[0], x[1], "", x[2])           # korjaustiedoston talonpoika: sukunimi, etunimi, kotipaikka
+    to_home, to_occ = kentat
+    moved = collections.Counter()              # (suunta, teksti) -> montako lähderiviä siirto koski
+
+    def fields(raw):
+        """Kuvauskenttä -> (arvo tai ammatti, kotipaikka); väärään kenttään kirjattu tieto siirretään oikeaan
+        (data/korjaukset.json, kentat). Siirto koskee vain merkintöjä, joissa toinen kenttä on tyhjä."""
+        occ, home = split_desc(raw)
+        if occ and not home and occ in to_home:
+            moved[("kotipaikaksi", occ)] += 1
+            return "", occ
+        if home and not occ and home in to_occ:
+            moved[("arvoksi", home)] += 1
+            return home, ""
+        return occ, home
 
     def case_of(viite, aika, place):
         key = viite_key(viite)
@@ -230,8 +355,8 @@ def collect_cases(H, S, T, P, viitteet, asiasanat, lehdet):
         if fix:                                # asiasanakentässä on muiden kenttien tekstiä (data/korjaukset.json)
             kw_used[k] += 1
             c["kw"] += [x for x in fix.get("asiasanat", []) if x not in c["kw"]]
-            c["pe"] += [tuple(x) for x in fix.get("talonpojat", [])]
-            c["nb"] += fix.get("saatylaiset", [])
+            c["pe"] += [peasant(x) for x in fix.get("talonpojat", [])]
+            c["nb"] += [(x, "", "") for x in fix.get("saatylaiset", [])]
             c["pl"] += [tuple(x) for x in fix.get("paikat", [])]
             continue
         if k and k not in c["kw"]:
@@ -241,13 +366,24 @@ def collect_cases(H, S, T, P, viitteet, asiasanat, lehdet):
         if not c:
             bad["ttsl"] += 1
             continue
-        c["pe"].append((clean(r["sukunimi"]), clean(r["etunimi"]), clean(r["kotipaikka"])))
+        c["pe"].append((clean(r["sukunimi"]), clean(r["etunimi"])) + fields(r["kotipaikka"]))
     for r in T:
         c = case_of(r["viite"], r["aika"], r["karajakunta"])
         if not c:
-            bad["tth"] += 1
+            bad["tth_versio2"] += 1
             continue
-        c["nb"].append(clean(r["nimi_ammatti_kotipaikka"]).rstrip(", "))
+        key = card_key(r)
+        fix = kortit.get(key)
+        if fix:                                # kortin tekstissä on kenttätunnuksia (data/korjaukset.json)
+            card_used[key] += 1
+            c["nb"].append((fix["nimi"], fix.get("arvo", ""), fix.get("kotipaikka", "")))
+            c["kw"] += [x for x in fix.get("asiasanat", []) if x not in c["kw"]]
+            c["pe"] += [peasant(x) for x in fix.get("talonpojat", [])]
+            continue
+        if "*" in key:
+            bad["tth_versio2: kenttätunnus ilman tulkintaa"] += 1
+        name = ", ".join(x for x in (clean(n).rstrip(",").strip() for n in r["nimi"]) if x)
+        c["nb"].append((name,) + fields(r["kuvaus"]))
     for r in P:
         c = case_of(r[4], r[3], r[2])
         if not c:
@@ -269,6 +405,7 @@ def collect_cases(H, S, T, P, viitteet, asiasanat, lehdet):
         c["far"] = False
         c["dup"] = len(c["pe"]) - len(set(c["pe"]))
         c["pe"] = list(dict.fromkeys(c["pe"]))     # lähteessä toistuva rivi (sama henkilö ja kotipaikka) vain kerran
+        c["nb"] = [x for x in dict.fromkeys(c["nb"]) if x[0] or x[1] or x[2]]
 
     # Sama asiasana eri kirjainkoolla (esim. KASKI ja KASKi) yhdistetään yleisimpään muotoon.
     # Muuten kirjoitusasuun ei kosketa: kysymysmerkkiin päättyvä asiasana on oma asiasanansa.
@@ -283,7 +420,7 @@ def collect_cases(H, S, T, P, viitteet, asiasanat, lehdet):
             canon.update({k: best for k in g if k != best})
     for c in cases.values():
         c["kw"] = list(dict.fromkeys(canon.get(k, k) for k in c["kw"]))
-    return cases, bad, used, kw_used, len(canon)
+    return cases, bad, used, kw_used, len(canon), card_used, moved
 
 
 # ---------------------------------------------------------------- käräjien muodostus
@@ -412,7 +549,7 @@ def segment_volume(vol, cs, notes):
     return segs
 
 
-def build_sessions(cases, paivaykset):
+def build_sessions(cases, paivaykset, pitajat=None):
     """Muodostaa käräjät kaikista niteistä ja laskee niille päiväyksen ja pitäjät."""
     notes, segs = [], []
     for vol in VOL_ORDER:
@@ -454,6 +591,14 @@ def build_sessions(cases, paivaykset):
             if sum(co[(pick, q)] for q in sure) > 0:
                 sure.add(pick)
         s.parishes = sorted(sure)
+        # kortistossa katkennut pitäjä, joka on täydennetty niteen otsikosta (tai päätelty): merkitään näkyviin
+        s.par_note = None
+        fix = (pitajat or {}).get("%s/%s" % (s.vol, folio_str(s.start)))
+        if fix:
+            add = [x for x in fix["lisaa"] if x not in s.parishes]
+            if add:
+                s.parishes = sorted(set(s.parishes) | set(add))
+                s.par_note = (add, 1 if fix.get("tapa") == "päätelty" else 0, fix.get("kortissa", ""))
 
     # saman käräjien erilliset osat: sama nide, päivä ja pitäjät, mutta oma A-merkintä kauempana niteessä
     groups = collections.defaultdict(list)
@@ -470,7 +615,7 @@ def build_sessions(cases, paivaykset):
 
 
 # ---------------------------------------------------------------- data sovellukselle
-def build(cases, segs, calib):
+def build(cases, segs, calib, glossary=([], {})):
     order = sorted(segs, key=lambda s: (s.date or "9999", VOL_ORDER.index(s.vol), s.start))
     sidx = {id(s): i for i, s in enumerate(order)}
     par = sorted({p for s in segs for p in s.parishes})
@@ -522,6 +667,8 @@ def build(cases, segs, calib):
         ses.append([vi[s.vol], s.date or "", s.aika, [par.index(p) for p in s.parishes],
                     st[0] if st else 0, st[1] if st else -1, st[2] if st else 0,
                     s.far_start, sorted(sidx[id(x)] for x in s.parts), s.card_aika])
+        if s.par_note:     # [lisätyt pitäjät, 0 = niteen otsikosta / 1 = päätelty, kortiston katkennut merkintä]
+            ses[-1].append([[par.index(x) for x in s.par_note[0]], s.par_note[1], s.par_note[2]])
 
     def dictionary():
         items, index = [], {}
@@ -534,27 +681,36 @@ def build(cases, segs, calib):
         return items, add
 
     KW, kw = dictionary(); SN, sn = dictionary(); FN, fn = dictionary(); HM, hm = dictionary()
-    PL, pl = dictionary(); PT, pt = dictionary(); NB, nb = dictionary()
+    PL, pl = dictionary(); PT, pt = dictionary(); NB, nb = dictionary(); OC, oc = dictionary()
+    oc(""); hm("")                              # tyhjä arvo ja tyhjä kotipaikka ovat aina indeksissä 0
     rows = []
     for s in segs:
         si = sidx[id(s)]
         for c in s.cases:
-            people = []
-            for a, b, h in c["pe"]:
-                people += [sn(a), fn(b), hm(h)]
+            people = []                        # talonpojat: sukunimi, etunimi, ammatti, kotipaikka
+            for a, b, o, h in c["pe"]:
+                people += [sn(a), fn(b), oc(o), hm(h)]
+            gentry = []                        # säätyläiset: nimi, arvo, kotipaikka
+            for n, o, h in c["nb"]:
+                gentry += [nb(n), oc(o), hm(h)]
             places = []
             for name, typ in dict.fromkeys(map(tuple, c["pl"])):
                 places += [pl(name), pt(typ)]
-            row = [si, c["folio"], c["case"], [kw(k) for k in c["kw"] if k], people,
-                   [nb(x) for x in dict.fromkeys(c["nb"]) if x], places]
+            row = [si, c["folio"], c["case"], [kw(k) for k in c["kw"] if k], people, gentry, places]
             if c["fixed"]:
                 row.append(c["f"])          # korjattu lehtinumero kuvan arviointia varten
             rows.append((si, c["f"], case_order(c["case"]), row))
     rows.sort(key=lambda r: (r[0], r[1], r[2]))
     C = [r[3] for r in rows]
+    # Sanasto: og = käytössä olevat hakumuodot, ogt = kunkin hakusanat, ocg = kunkin arvon tai ammatin hakumuodot
+    labels, forms = glossary
+    OG, og = dictionary()
+    OCG = [[og(labels[i][0]) for i in forms.get(x.lower(), [])] for x in OC]
+    OGT = [dict(labels)[g] for g in OG]
     meta = dict(built=datetime.date.today().isoformat(), ncases=len(C), nses=len(ses),
-                npe=sum(len(r[4]) // 3 for r in C), vols=vols, urls=urls, par=par, ses=ses,
-                kw=KW, sn=SN, fn=FN, hm=HM, pl=PL, pt=PT, nb=NB)
+                npe=sum(len(r[4]) // 4 for r in C), nnb=sum(len(r[5]) // 3 for r in C),
+                vols=vols, urls=urls, par=par, ses=ses,
+                kw=KW, sn=SN, fn=FN, hm=HM, pl=PL, pt=PT, nb=NB, oc=OC, og=OG, ogt=OGT, ocg=OCG)
     return meta, C, unmatched
 
 
@@ -584,16 +740,22 @@ def write_html(meta, C):
 def main():
     H, S, T, P = read_sources()
     viitteet, asiasanat, lehdet, paivaykset = read_corrections()
-    cases, bad, used, kw_used, kw_merged = collect_cases(H, S, T, P, viitteet, asiasanat, lehdet)
-    segs, notes = build_sessions(cases, paivaykset)
+    kortit = read_card_fixes()
+    kentat = read_field_fixes()
+    cases, bad, used, kw_used, kw_merged, card_used, moved = collect_cases(H, S, T, P, viitteet, asiasanat, lehdet,
+                                                                           kortit, kentat)
+    pitajat = read_parish_fixes()
+    segs, notes = build_sessions(cases, paivaykset, pitajat)
     calib = json.loads((DATA / "calibration.json").read_text(encoding="utf-8"))
-    meta, C, unmatched = build(cases, segs, calib)
+    glossary = read_glossary()
+    meta, C, unmatched = build(cases, segs, calib, glossary)
     dup_people = sum(c["dup"] for c in cases.values())
     size = write_html(meta, C)
     print("kirjoitettu %s ja %s (%.1f Mt)" % (HTML.name, COPY.name, size / 1048576))
     starts = sum(1 for s in meta["ses"] if s[4] > 0)
     how = collections.Counter(s.how for s in segs)
-    print("jutut %d, käräjät %d (alkusivu %d), henkilömaininnat %d" % (len(C), len(meta["ses"]), starts, meta["npe"]))
+    print("jutut %d, käräjät %d (alkusivu %d), talonpoikamaininnat %d, säätyläismaininnat %d" % (
+        len(C), len(meta["ses"]), starts, meta["npe"], meta["nnb"]))
     print("käräjien alku: A %d, B %d, juttu 1 %d, muu %d; jatko-osia %d (%d juttua); kaksiosaisia käräjiä %d" % (
         how["A"], how["B"], how["1"], how["muu"], sum(1 for s in segs if s.far_start),
         sum(1 for c in cases.values() if c["far"]), sum(1 for s in segs if s.parts) // 2))
@@ -604,11 +766,48 @@ def main():
     for key in asiasanat:
         if key not in kw_used:
             print("  varoitus: asiasanakorjaus %s ei osu yhteenkään riviin" % key)
+    print("säätyläiskortteja %d, joista kenttätunnusten takia tulkittu korjaustiedostosta %d (%d eri korttia)" % (
+        len(T), sum(card_used.values()), len(card_used)))
+    for key in kortit:
+        if key not in card_used:
+            print("  varoitus: säätyläiskortin tulkinta %s ei osu yhteenkään korttiin" % key)
+    n_home = sum(n for (d, _), n in moved.items() if d == "kotipaikaksi")
+    n_occ = sum(n for (d, _), n in moved.items() if d == "arvoksi")
+    print("väärästä kentästä siirretty: %d riviä (kotipaikaksi %d riviä, %d eri tekstiä; arvoksi %d riviä, %d eri tekstiä)" % (
+        n_home + n_occ, n_home, sum(1 for d, _ in moved if d == "kotipaikaksi"),
+        n_occ, sum(1 for d, _ in moved if d == "arvoksi")))
+    for d, texts in (("kotipaikaksi", kentat[0]), ("arvoksi", kentat[1])):
+        for t in sorted(texts):
+            if (d, t) not in moved:
+                print("  varoitus: kenttäkorjaus %s: %s ei osu yhteenkään riviin" % (d, t))
+    occ = [r[4][j + 2] for r in C for j in range(0, len(r[4]), 4)] + [r[5][j + 1] for r in C for j in range(0, len(r[5]), 3)]
+    print("arvoja ja ammatteja: %d eri kirjoitusasua, %d mainintaa (talonpojilla %d, säätyläisillä %d)" % (
+        len(meta["oc"]) - 1, sum(1 for x in occ if x),
+        sum(1 for r in C for j in range(0, len(r[4]), 4) if r[4][j + 2]),
+        sum(1 for r in C for j in range(0, len(r[5]), 3) if r[5][j + 1])))
+    n_occ_all = sum(1 for x in occ if x)
+    n_occ_gl = sum(1 for x in occ if x and meta["ocg"][x])
+    print("sanasto: %d hakumuotoa, kattaa %d / %d mainintaa (%.1f %%); ilman hakumuotoa %d kirjoitusasua" % (
+        len(meta["og"]), n_occ_gl, n_occ_all, 100.0 * n_occ_gl / max(1, n_occ_all),
+        len({meta["oc"][x].lower() for x in occ if x and not meta["ocg"][x]})))
+    in_data = {x.lower() for x in meta["oc"]}
+    for f in sorted(glossary[1]):
+        if f not in in_data:
+            print("  varoitus: sanaston kirjoitusasua %s ei ole aineistossa" % f)
     print("toistuvia henkilörivejä yhdistetty: %d" % dup_people)
     print("asiasanoja %d (kirjainkoon takia kahtena olleita yhdistetty %d)" % (len(meta["kw"]), kw_merged))
     for key in viitteet:
         if key not in used:
             print("  varoitus: viitekorjaus %s ei osu yhteenkään riviin" % key)
+    print("pitäjiä täydennetty: %d käräjää (niteen otsikosta %d, päätelty %d)" % (
+        sum(1 for s in segs if s.par_note), sum(1 for s in segs if s.par_note and not s.par_note[1]),
+        sum(1 for s in segs if s.par_note and s.par_note[1])))
+    for k in pitajat:
+        hit = [s for s in segs if "%s/%s" % (s.vol, folio_str(s.start)) == k]
+        if not hit:
+            print("  varoitus: pitäjäkorjaus %s ei osu minkään käräjien alkuun" % k)
+        elif not hit[0].par_note:
+            print("  varoitus: pitäjäkorjaus %s ei lisää mitään (pitäjä on jo käräjillä)" % k)
     for k in paivaykset:
         if not any("%s/%s" % (s.vol, folio_str(s.start)) == k for s in segs):
             print("  varoitus: päiväyskorjaus %s ei osu minkään käräjien alkuun" % k)
